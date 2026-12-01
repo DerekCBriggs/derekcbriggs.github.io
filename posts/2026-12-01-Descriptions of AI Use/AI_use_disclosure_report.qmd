@@ -1,0 +1,444 @@
+---
+title: "AI Use Disclosure in Research"
+subtitle: "What the rules say, where they disagree, and how to disclose the quantity and quality of AI use"
+author: "Derek Briggs\\*, University of Colorado Boulder"
+date: "2026-11-06"
+lang: en-US
+execute:
+  echo: false
+  warning: false
+  message: false
+fig-dpi: 200
+format:
+  html:
+    toc: true
+    toc-depth: 1
+    embed-resources: true
+    theme: cosmo
+    mainfont: Calibri, Carlito, sans-serif
+    linkcolor: "#7a6330"
+    fig-width: 8
+  docx:
+    toc: false
+    reference-doc: w12_reference.docx
+    fig-width: 6.5
+---
+
+```{r}
+#| label: setup
+library(ggplot2)
+library(dplyr)
+gold <- "#9A7E3F"; ink <- "#2b2b2b"; gray <- "#8c8c8c"
+theme_rep <- theme_minimal(base_size = 11) +
+  theme(plot.title.position = "plot",
+        plot.title = element_text(face = "bold", color = ink, size = 12),
+        plot.subtitle = element_text(color = gray, size = 9.5),
+        plot.caption = element_text(color = gray, size = 8, hjust = 0),
+        panel.grid.minor = element_blank(),
+        axis.text = element_text(color = ink))
+```
+
+*\*An AI-augmented Derek Briggs. This report was produced with Claude Code (Claude Opus 5.5, Anthropic); the AI Use Disclosure at the end says what the AI did and how the work was checked.*
+
+# Summary
+
+- Nearly every journal, publisher and research-integrity body now asks for some AI Use Disclosure: a statement of how AI tools were used in producing a piece of research. They agree on two points. AI cannot be an author, and the human authors are accountable for everything in the work.
+- They disagree on almost everything else: which uses count, where the statement goes, and what it must say. The same use, such as AI translation of a draft, needs no statement at one journal, a line in the Acknowledgments at another and a Methods description at a third (@fig-grid).
+- Disclosure lags far behind use. Between 0.1% and 6% of papers or submissions carry a disclosure, while text analyses estimate that more than 10% of recent papers contain AI-modified text and most researchers say they use AI (@fig-gap).
+- Rules for students are thinner still. CU Boulder has no campus rule for coursework, theses or dissertations; peer universities range from no rule to a required statement in every thesis (@fig-thesis).
+- The proposed disclosure frameworks record whether and where AI was used. A few record how much. Almost none record how well the authors checked what the AI produced (@fig-map).
+- This report takes a position. AI will figure in most research from now on; silence about it is the larger integrity problem; and a useful disclosure conveys both the **quantity** and the **quality** of AI use. Section 7 proposes how researchers, students, instructors and journals can do that.
+
+# 1. The disclosure gap
+
+Three kinds of evidence describe AI use in research, and they do not agree (@fig-gap).
+
+- **Disclosures.** Explicit AI Use Disclosures appear in about 0.1% of some 75,000 papers published since 2023 ([He & Bu, preprint](https://arxiv.org/abs/2512.06705)). In 13 JAMA Network journals, 3.3% of 105,538 submissions declared AI use, rising from 1.7% to 6.0% between 2023 and 2025 ([Perlis et al., 2026](https://jamanetwork.com/journals/jama/fullarticle/2844499)). In 49 BMJ Group journals, 5.7% of 2024 submissions did ([AlFayyad et al.](https://peerreviewcongress.org/abstract/authors-self-disclosed-use-of-artificial-intelligence-in-research-submissions-to-49-bmj-group-biomedical-journals/)).
+- **Text analyses.** Studies of word frequencies estimate AI-modified text in at least 13.5% of 2024 PubMed abstracts ([Kobak et al., 2025](https://www.science.org/doi/10.1126/sciadv.adt3813)), more than 10% of all 2024 papers ([Gray, preprint](https://arxiv.org/abs/2512.01560)) and up to 17.5% of computer science papers by early 2024 ([Liang et al., preprint](https://arxiv.org/abs/2404.01268)). These are lower bounds: they detect only AI use that leaves a trace in word choice.
+- **Surveys.** Between 58% ([Elsevier](https://www.elsevier.com/en-in/connect/how-ai-is-transforming-researchers-daily-work)) and 84% ([Wiley](https://newsroom.wiley.com/press-releases/press-release-details/2025/New-Wiley-Guidelines-Give-Researchers-Clear-Path-Forward-in-Responsible-AI-Use/default.aspx)) of researchers say they use AI in their work. In Oxford University Press's 2026 survey of more than 2,600 researchers, 46% of journal authors said they had not fully disclosed their use, 74% were unclear what to disclose, and 44% feared disclosure would affect how their work was judged ([OUP](https://corp.oup.com/news/supporting-researchers-to-disclose-ai-use-with-confidence/)).
+
+```{r}
+#| label: fig-gap
+#| fig-cap: "The disclosure gap. Points are published estimates; the x-axis is on a log scale. Disclosure rates are shares of papers or submissions carrying an AI Use Disclosure; text-analysis estimates are lower bounds on papers containing AI-modified text; survey figures are shares of researchers who report using AI."
+#| fig-height: 4
+gap <- tribble(
+  ~kind, ~label, ~pct,
+  "Disclosed in the paper", "He & Bu: papers since 2023", 0.1,
+  "Disclosed in the paper", "Medical education articles", 2.5,
+  "Disclosed in the paper", "JAMA Network submissions, 2023-25", 3.3,
+  "Disclosed in the paper", "BMJ Group submissions, 2024", 5.7,
+  "Detected in the text", "All 2024 papers (more than)", 10,
+  "Detected in the text", "2024 PubMed abstracts (at least)", 13.5,
+  "Detected in the text", "Computer science papers, 2024", 17.5,
+  "Reported in surveys", "Elsevier survey", 58,
+  "Reported in surveys", "Wiley survey", 84
+) |> mutate(kind = factor(kind, levels = rev(c("Disclosed in the paper", "Detected in the text", "Reported in surveys"))))
+ggplot(gap, aes(pct, kind)) +
+  annotate("rect", xmin = 0.08, xmax = 7, ymin = 2.6, ymax = 3.4, fill = gold, alpha = 0.12) +
+  geom_point(size = 3, color = gold) +
+  ggrepel::geom_text_repel(aes(label = paste0(label, ": ", pct, "%")), size = 2.7, color = ink,
+                           nudge_y = 0.32, box.padding = 0.35, point.padding = 0.3, max.overlaps = Inf,
+                           segment.color = gray, min.segment.length = 0, seed = 7) +
+  scale_x_log10(breaks = c(0.1, 1, 10, 100), labels = c("0.1%", "1%", "10%", "100%"), limits = c(0.08, 120)) +
+  labs(x = NULL, y = NULL, title = "Disclosure runs far below use",
+       caption = "Sources: He & Bu; Ans et al.; Perlis et al.; AlFayyad et al.; Gray; Kobak et al.;\nLiang et al.; Elsevier; Wiley.") +
+  theme_rep + theme(panel.grid.major.y = element_blank())
+```
+
+None of these figures has a per-paper reference standard, and the populations differ. The direction is still not in doubt: most AI use in research goes undisclosed. Both researchers and students show the same pattern. At King's Business School, 74% of students skipped a mandatory AI declaration ([Gonsalves, 2024](https://doi.org/10.1080/02602938.2024.2415654)), and in a survey of second-language PhD students in Hong Kong, most endorsed declaring AI use but 60% had not declared it in their own publications ([Wu et al., 2025](https://doi.org/10.1016/j.jeap.2025.101612); abstract not reached in our check).
+
+# 2. Two different things called disclosure
+
+The word covers two purposes, and keeping them apart resolves much of the confusion.
+
+**Disclosing AI assistance** tells readers, editors or examiners that AI helped produce the work: drafting, editing, translating, coding, suggesting ideas. Its purpose is integrity and accurate credit.
+
+**Reporting AI as a research instrument** describes a model that generated, scored, coded or analyzed the data, with its version, settings, prompts and validation, so that others can judge or reproduce the result. Its purpose is reproducibility. Reporting checklists such as GUIDE-LLM, for behavioral and social science studies that use LLMs ([Feuerriegel et al., 2026](https://www.nature.com/articles/s41562-026-02492-7)), and TRIPOD-LLM in health research ([Oxford ORA](https://ora.ox.ac.uk/objects/uuid:5872cf1d-fc00-489f-8a9f-fd5de804723b)) serve this purpose. GUIDE-LLM's 14 items, agreed by 68 to 80 experts in a two-round Delphi study, cover the model and its version, prompts, data inputs and privacy, validation, reproducibility and competing interests.
+
+Several publishers build the split into their placement rules: writing help in the Acknowledgments, research use in Methods ([Wiley](https://www.wiley.com/en-gb/publish/article/ai-guidelines/)). A dissertation that uses an LLM to code interview data, and also used AI to polish its prose, needs both kinds of statement.
+
+# 3. What journals and funders require
+
+**Where they agree.** No rule-maker we checked allows an AI tool to be an author. The one exception was a 2025 Stanford conference, Agents4Science, that required an AI first author as an experiment ([Agents4Science](https://agents4science.stanford.edu)). The reason given everywhere is accountability: an AI system cannot take responsibility for the work, declare conflicts of interest or sign a license ([COPE](https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools)). Every policy places responsibility for AI-produced content on the human authors.
+
+**Where they disagree.** @fig-grid shows how ten rule-makers treat seven common uses. Three sources of variation stand out.
+
+1. **The threshold.** Some exempt only spelling and grammar checks (Elsevier, JAMA). Some also exempt rephrasing for clarity (Wiley, Science). ACM and NeurIPS exempt all writing help and ask only about AI in the research. COPE and *Educational Measurement: Issues and Practice* (EM:IP) state no exemption at all.
+2. **The placement.** The same use goes to the Acknowledgments, Methods, an author note, a separate declaration before the references, or a figure caption, depending on the venue. Many venues also ask for a statement at submission.
+3. **The content.** Requirements run from "say how you used it" (COPE) to tool, version, manufacturer, dates and affected sections (JAMA), to all prompts used to generate text (WAME). Only a few ask how the authors checked the output: PLOS asks how authors evaluated the validity of AI output ([PLOS](https://journals.plos.org/plosone/s/ethical-publishing-practice)), Elsevier asks for confirmation of human review, and Wiley for a description of author oversight.
+
+```{r}
+#| label: fig-grid
+#| fig-cap: "What ten rule-makers require for seven kinds of AI use. Color shows whether a statement is required; the label shows where it goes. 'Not stated' means the policy page we read does not address that use. Exceptions to 'barred': Science, with the editor's agreement; JAMA, when images are part of the research design. JEM defers to Wiley's guidelines. Sources: each rule-maker's policy page, retrieved November 5, 2026; Science's AI usage guidelines of September 1, 2026."
+#| fig-height: 4.6
+uses <- c("Spelling and\ngrammar", "Rephrasing\nfor clarity", "Translation", "Drafting\ntext", "Code and\nanalysis", "AI generates\nor scores data", "Illustrative\nfigures")
+g <- tribble(
+  ~who, ~u1, ~u2, ~u3, ~u4, ~u5, ~u6, ~u7,
+  "Science journals",      "none", "none", "Ack", "Ack", "Methods", "Methods", "barred",
+  "Wiley (and JEM)",       "none", "none", "Ack", "Ack", "Methods", "Methods", "Caption",
+  "EM:IP (NCME)",          "?", "Methods", "Methods", "Methods", "Methods", "Methods", "?",
+  "APA journals",          "?", "Note", "Note", "Methods", "?", "?", "?",
+  "Elsevier",              "none", "Decl.", "Decl.", "Decl.", "Methods", "Methods", "Caption",
+  "JAMA Network",          "none", "Ack", "Ack", "Ack", "Methods", "Methods", "barred",
+  "PLOS",                  "none", "none", "Advised", "Disclose", "Methods", "Methods", "Legend",
+  "COPE (guidance)",       "?", "Methods", "Methods", "Methods", "Methods", "Methods", "Methods",
+  "ACM",                   "none", "none", "none", "none", "Methods", "Methods", "?",
+  "NeurIPS 2026",          "none", "none", "?", "none", "Methods", "Methods", "?"
+)
+gl <- tidyr::pivot_longer(g, -who, names_to = "use", values_to = "code") |>
+  mutate(use = factor(uses[as.integer(sub("u", "", use))], levels = uses),
+         who = factor(who, levels = rev(g$who)),
+         cls = case_when(code == "none" ~ "No statement needed",
+                         code == "barred" ~ "Not allowed, with exceptions",
+                         code == "?" ~ "Not stated",
+                         TRUE ~ "Statement required"),
+         lab = case_when(code == "none" ~ "", code == "barred" ~ "barred", code == "?" ~ "", TRUE ~ code))
+ggplot(gl, aes(use, who, fill = cls)) +
+  geom_tile(color = "white", linewidth = 1.2) +
+  geom_text(aes(label = lab), size = 2.8, color = ink) +
+  scale_fill_manual(values = c("No statement needed" = "#e3ecd9", "Statement required" = "#c6d8ec",
+                               "Not allowed, with exceptions" = "#efc3bd", "Not stated" = "#f2f2f2"), name = NULL) +
+  guides(fill = guide_legend(nrow = 2)) +
+  scale_x_discrete(position = "top") +
+  labs(x = NULL, y = NULL, title = "The same use, different rules",
+       caption = "Ack = Acknowledgments; Decl. = separate declaration before the references;\nNote = author note; Advised = recommended, not required.") +
+  theme_rep + theme(panel.grid = element_blank(), legend.position = "bottom", axis.text.x = element_text(size = 8.5))
+```
+
+**Education outlets.** No AERA-wide AI policy was found, and *Educational Researcher*'s author guidelines (hosted by Sage) contain no AI provision; Sage's own policy presumably applies ([Sage](https://www.sagepub.com/journals/publication-ethics-policies/artificial-intelligence-policy)). Sage is notable for naming uses it considers inappropriate, including generative AI used in place of interview participants or to do the researcher's interpretive analysis. The two NCME journals, both published by Wiley, differ: the *Journal of Educational Measurement* (JEM) defers to Wiley ([JEM](https://onlinelibrary.wiley.com/page/journal/17453984/homepage/forauthors.html)), while EM:IP requires any AI use in developing any part of a manuscript to be described in detail in Methods ([EM:IP](https://onlinelibrary.wiley.com/page/journal/17453992/homepage/forauthors.html)). APA journals require AI-drafted text to be disclosed in the Method section and cited, and ask authors to keep their prompts ([APA](https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai)).
+
+**Science's grid.** The clearest rule found is the *Science* journals' September 2026 grid, which lists each use by research stage, marks it allowed, allowed with conditions or not allowed, and sets the placement: research uses in Methods, drafting and translation in the Acknowledgments, each with model name and version ([Science](https://www.science.org/content/page/science-journals-editorial-policies)). It is the model for @fig-grid. It also bars entering any part of the manuscript into an AI tool at the revision stage, which sits uneasily with its exemption for language editing.
+
+**Funders** take four approaches.
+
+| Approach | Examples |
+|---|---|
+| Accuracy certification only; no disclosure | US Department of Education and IES; Canada's Tri-Agency; ERC |
+| Disclosure encouraged | NSF; ORI (nonbinding guidance); UK funders' joint statement |
+| Disclosure required above a threshold, or for any AI text | Wellcome, UKRI and the EC Living Guidelines (substantive use); NEH (footnotes on AI text); Spencer (checkbox plus template) |
+| Prohibition that disclosure does not cure | NIH: applications "substantially developed by AI" are not considered the applicants' original ideas, and NIH uses detection |
+
+Two points from the funders matter for education researchers. ORI's August 2026 guidance says disclosure does not protect a researcher from a misconduct finding ([ORI](https://ori.hhs.gov/sites/default/files/2026-08/ORI%20Generative%20Artificial%20Intelligence%20Guidance_final_0.pdf)). And secondhand summaries often overstate the rules: a university staff email read NSF as asking proposers to disclose, and a law-firm alert called ORI's disclosure "required," when the primary texts say "encouraged" and "should." Read the funder's own text.
+
+**Direction of travel.** In 2026 the rules moved two ways at once. ACM and NeurIPS stopped asking about writing help ([ACM](https://www.acm.org/publications/policies/frequently-asked-questions); [NeurIPS](https://neurips.cc/Conferences/2026/MainTrackHandbook)), while JAMA, OUP, Wiley and Elsevier added detail to what a statement must contain. STM, COPE and partners are drafting a Global Reporting Standard for AI Disclosure in Research, with a final consultation planned for late 2026 ([STM](https://stm-assoc.org/ai-disclosure-in-research-towards-a-global-reporting-standard/)).
+
+# 4. What students are asked to do
+
+**At CU Boulder there is no binding rule.** The Graduate School's thesis and dissertation specifications (2026) do not mention AI ([Graduate School](https://www.colorado.edu/graduateschool/academics/thesis-dissertation-submission/specifications-preparation-masters-theses-doctoral)). The Provost's guidance (August 2025) says the campus has no policy on generative AI in student work and asks instructors and committees to set expectations ([Provost](https://www.colorado.edu/cmditechexperience/media/1066)). The Honor Code page leaves the decision to instructors ([Student Life](https://www.colorado.edu/studentlife/ai-honor-code)). The strongest local text, the Boulder Faculty Assembly's Academic Technologies Committee guidelines (March 2026), says to disclose when and how AI was used in all academic work and calls undisclosed AI use in drafts plagiarism; the Assembly endorsed it in April 2026 as a model for campus guidelines, not as policy ([BFA guidelines](https://www.colorado.edu/bfa/media/1699)).
+
+**Peer universities spread across a wide range** (@fig-thesis). For coursework, nearly all leave the rule to instructors; Stanford and Harvard's Graduate School of Education set defaults for when the instructor says nothing. For theses, practice runs from no rule to committee approval to a required statement in every thesis, sometimes backed by questions at the oral examination.
+
+```{r}
+#| label: fig-thesis
+#| fig-cap: "Graduate-school rules on AI Use Disclosure in theses and dissertations, CU Boulder and eight peer universities. Triangles mark rules that tie AI use to the oral examination. Sources: each university's graduate-school pages, retrieved November 5, 2026."
+#| fig-height: 4.6
+th <- tribble(
+  ~inst, ~lvl, ~note, ~oral,
+  "CU Boulder", 1, "No mention of AI in thesis rules", FALSE,
+  "Illinois", 1, "States it has no policy", FALSE,
+  "Columbia", 2, "Be transparent; programs decide", FALSE,
+  "Georgia", 3, "Unauthorized unless committee approves; then a statement", FALSE,
+  "Toronto", 3, "Prior committee approval; full description", TRUE,
+  "UBC", 4, "Discuss with supervisor; Preface states use or non-use", FALSE,
+  "UCL", 4, "Declaration form for all outside help", TRUE,
+  "Oxford (MPLS)", 4, "Statement after the abstract", TRUE,
+  "Melbourne", 4, "Exhaustive declaration; logs on request", FALSE
+) |> group_by(lvl) |> mutate(y = 1.45 * row_number() - 0.45) |> ungroup() |>
+  mutate(note = vapply(note, function(z) paste(strwrap(z, 24), collapse = "\n"), ""))
+lv <- c("No rule", "Guidance only;\nprograms decide", "Committee must\napprove use", "Statement required\nin every thesis")
+ggplot(th, aes(lvl, -y)) +
+  annotate("segment", x = 0.7, xend = 4.45, y = 0.2, yend = 0.2, color = gold, linewidth = 0.8,
+           arrow = arrow(length = unit(2.5, "mm"))) +
+  geom_point(aes(shape = oral), size = 3, color = gold) +
+  geom_text(aes(label = inst), hjust = 0, nudge_x = 0.08, size = 3.1, fontface = "bold", color = ink) +
+  geom_text(aes(label = note), hjust = 0, vjust = 1, nudge_x = 0.08, nudge_y = -0.22, size = 2.3, color = gray, lineheight = 0.9) +
+  scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 17), guide = "none") +
+  scale_x_continuous(breaks = 1:4, labels = lv, limits = c(0.7, 4.95), position = "top") +
+  scale_y_continuous(limits = c(-6.6, 0.4)) +
+  labs(x = NULL, y = NULL, title = "From no rule to a required statement") +
+  theme_rep + theme(panel.grid = element_blank(), axis.text.y = element_blank(), axis.text.x = element_text(size = 8.5))
+```
+
+**Style guides** offer the most developed student format. APA's AI Contribution Statement Guide (September 2026) asks for a paragraph giving the dates of use, the prompts, the sections affected and the ideas the tool contributed. It is optional unless an instructor or institution requires it, and it recommends keeping an "AI contribution journal" as one works ([APA Style](https://apastyle.apa.org/instructional-aids/ai-contribution-statement.pdf)). MLA asks writers to acknowledge substantive uses so readers can see where AI's contribution ends ([MLA](https://style.mla.org/describing-ai-use/)).
+
+**Assessment researchers have moved away from disclosure as enforcement.** The authors of the AI Assessment Scale now present it as a way to redesign tasks, not as permission levels ([AIAS](https://aiassessmentscale.com/)). The University of Sydney's two-lane model holds that AI use in unsupervised work cannot be detected reliably or equitably, so validity has to come from supervised tasks ([Sydney](https://educational-innovation.sydney.edu.au/teaching@sydney/?p=21264)). For a research degree, the equivalent of a supervised task is the committee's questioning of the student.
+
+# 5. What the proposed frameworks record
+
+Several groups have proposed structured alternatives to free-text statements. @fig-map places them by the unit they describe and by what they record.
+
+```{r}
+#| label: fig-map
+#| fig-cap: "Proposed frameworks and selected policies by unit of disclosure (columns) and by what they record (rows). Most record only that AI was used. The top row, which records how the work was checked, holds one narrative format, one journal policy, a process record and this report's prototype; none of the proposed frameworks reaches it."
+#| fig-height: 4.2
+units <- c("Whole work", "Task or\nresearch stage", "Contributor role\nor section", "Passage or\nsession")
+recs <- c("That AI was used", "How much\nAI did", "How the work\nwas checked")
+mp <- tribble(
+  ~x, ~y, ~items,
+  1, 1, "Spencer checkbox\nICMJE, COPE\nmost journals",
+  2, 1, "GAIDeT\nWeaver's AID Framework\nAI Usage Cards\nSTM classes\nScience grid",
+  3, 1, "APA contribution statement",
+  4, 1, "NEH footnotes",
+  1, 2, "Domingue scale\n(AID-0 to AID-3)\nPiochi autonomy levels\nIBM attribution toolkit",
+  2, 2, "",
+  3, 2, "CRediT-AIR (0-5 per role)",
+  4, 2, "",
+  1, 3, "Narrative statement\n(e.g., Briggs, 2026)",
+  2, 3, "JEM prototype\n(this report, Section 7)",
+  3, 3, "PLOS (how output\nwas evaluated)",
+  4, 3, "Process record\nwith transcripts"
+)
+ggplot(mp, aes(x, y)) +
+  geom_tile(aes(fill = y == 3), color = "white", linewidth = 1.5, width = 0.98, height = 0.96) +
+  geom_text(aes(label = items), size = 2.4, color = ink, lineheight = 0.95) +
+  scale_fill_manual(values = c(`FALSE` = "#f2f0ea", `TRUE` = "#eadfc6"), guide = "none") +
+  scale_x_continuous(breaks = 1:4, labels = units, position = "top", expand = c(0, 0)) +
+  scale_y_continuous(breaks = 1:3, labels = recs, expand = c(0, 0)) +
+  labs(x = NULL, y = NULL, title = "Frameworks record use and quantity; few record quality") +
+  theme_rep + theme(panel.grid = element_blank(), axis.text.x = element_text(size = 8.5))
+```
+
+Four designs illustrate the range.
+
+- **GAIDeT** (a "declaration") lists 40 tasks in 8 categories, from idea generation to responding to reviewers. An online generator turns the tasks an author ticks into a statement ([Suchikova et al., 2026](https://www.tandfonline.com/doi/full/10.1080/08989621.2025.2544331); [generator](https://panbibliotekar.github.io/gaidet-declaration/)). It records occurrence only. The generator, like the article's own example, states that the tasks were done "under full human supervision" whatever the author selects.
+- **CRediT-AIR** extends the CRediT contributor roles: for each of 14 roles it marks which authors contributed and rates AI involvement from 0 (none) to 5 (autonomous, for example an agent) ([Bianchini & Coroama, 2026](https://arxiv.org/html/2611.02996)). Its authors also want the ratings as data on how AI changes the division of labor in science.
+- **Domingue's draft scale**, shown in [Briggs (2026)](https://derekcbriggs.github.io/posts/2026-08-19_Agentic%20AI/), places a whole manuscript at one of four tiers from AID-0 (none) to AID-3 (generative), set by the highest tier reached at any stage.
+- **A narrative statement**, such as the one in Briggs (2026), names the tool, interface and dates, says what the agent did and did not do, describes the author's own checks, and offers the transcript on request. It is the only common format that reports checking, but it is not comparable across papers.
+
+The thin top row of @fig-map is the main gap: none of the proposed frameworks asks how the work was checked. Readers can increasingly learn *that* AI was used and, with CRediT-AIR or a tiered scale, *how much*. They rarely learn *how well* the authors verified the AI's work, which is what they need to judge the result.
+
+# 6. Where the arguments are
+
+| Question | Case for more disclosure | Case for less, or different | What the evidence shows |
+|---|---|---|---|
+| Should routine writing help be disclosed? | Editing shades into generation, so only a universal rule is enforceable (inferred from policies with no exemption, such as COPE and EM:IP; no named author argues it) | Hosseini et al. (2025), reversing their earlier view, argue disclosure of AI editing of one's own text should be voluntary; ACM no longer requires it | Writing help is most of what gets disclosed now (68% at JAMA, 87% at BMJ) |
+| How detailed? | Full process records with transcripts (Hartberg, 2025); all prompts (WAME) | Short task-based declarations in submission systems (Staiman, 2026) | Only 36% of researchers keep records of their AI use (OUP) |
+| Is an unverifiable self-report worth requiring? | It sets a norm and makes concealment a false statement (this report's argument) | A checkbox tells readers little; dishonest authors leave it blank (Turner, 2026) | Detectors cannot verify individual cases (below) |
+| Does mandatory disclosure push use underground? | Remove the penalty, keep the disclosure (Staiman, 2026; Spencer, UKRI) | Disclosure invites "AI shaming," especially of non-native writers (Webb-Davies) | Disclosure lowers trust in every experiment found |
+| Should AI's share be credited? | Record AI's share per role (CRediT-AIR; IBM) | Credit stays human; AI use is a method to justify (Reyes Elizondo & Tarras) | No journal has adopted a credit grid |
+| Will disclosure become meaningless as AI becomes ubiquitous? | Extend it to agents and keep prompts and logs (EC Living Guidelines) | Replace tool labels with provenance and accountability statements (Beel, 2026) | Researcher use is already 58% to 84% |
+
+Two pieces of evidence matter most for what follows.
+
+**Disclosure carries a penalty.** In 13 experiments with more than 5,000 participants, people who disclosed AI use were trusted less than people who did not, but people whose use was exposed by someone else were trusted least of all ([Schilke & Reimann, 2025](https://news.arizona.edu/news/disclosing-ai-use-can-backfire-research-shows)). Readers rated disclosed AI-generated content lower than disclosed AI editing ([Li et al., 2024](https://aclanthology.org/2024.emnlp-main.279.pdf)). At JAMA journals, manuscripts that disclosed AI use were rejected more often (odds ratio 1.29), an association that may reflect other differences between manuscripts. If honesty is penalized and concealment is rarely caught, low disclosure rates are the predictable result.
+
+**Detection cannot replace disclosure.** Seven AI detectors classified, on average, about 61% of essays by non-native English writers as AI-written ([Liang et al., 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/)). Washington State University dropped its detector in February 2026 after a third of its AI misconduct cases from 2023 to 2025 ended in a "not responsible" finding when detector output was the main evidence ([WSU](https://provost.wsu.edu/documents/2026/02/cancellation-of-turnitin-ai-detection-software_memo-to-instructors_provost-office_spring-2026.pdf)). ORI advises against using detector output as the only evidence.
+
+# 7. Proposals: disclosing the quantity and quality of AI use
+
+**Premise.** AI will figure in most research from here on, in some capacity. The integrity problem is not that researchers use AI; it is that many use it and say nothing, which leaves readers unable to judge the work and leaves honest disclosers at a disadvantage. The goal should be to make disclosure ordinary, so that it carries no stigma, and informative, so that a reader learns both how much the AI did and how well the humans checked it. The proposals below follow from that premise and from the evidence above.
+
+## 7.1 What a good AI Use Disclosure contains
+
+| Element | What to report | Why |
+|---|---|---|
+| **AI Tools** | Name, version, interface, dates; files or data given to the AI | Models change rapidly over time |
+| **Quantity: what and how much** | Distinct tasks the AI did, possibly from a fixed list; what you delegated | Separates a spelling check from a drafted section |
+| **Quality: judgment and verification** | What you decided, and how you checked AI output | Indicates the extent to which the human was in the loop |
+| **Evidence** | What records of your AI interaction exist (prompts, logs, transcripts) and where to find them | Lets an instructor, editor, examiner, or reader check the claims |
+| **Responsibility** | A sentence in which you accept responsibility for accuracy | This is the one point on which all AI use policies agree |
+
+A disclosure written this way can be short. For example (fictional): *"We used Claude (Opus 5.5) through Claude Code on April 2–9, 2027. It drafted the R code for the bootstrap analysis in Section 4 (drafted, then revised by the first author) and suggested edits for clarity in the Discussion (suggestions accepted selectively). We verified the code by reproducing the analytic standard errors on simulated data and reviewed every edit. Prompts and session logs are available from the first author. The authors take responsibility for all content."*
+
+## 7.2 For researchers
+
+1. **Disclose by default.** Exempt only spelling, grammar and formatting help. When in doubt, disclose; the EC Living Guidelines give the same advice.
+2. **Separate assistance from instruments.** Put writing help where your venue asks, usually the Acknowledgments. When AI generated, scored, coded or analyzed data, report it in Methods to a reproducibility standard: version, settings, prompts in a supplement, and validation against human judgment.
+3. **Report verification, not only use.** One sentence on how you checked each AI output does more for a reader than a list of tools.
+4. **Keep records as you work.** Save prompts and session logs, or keep a running contribution log. Disclosure written from memory at submission is thin and often wrong.
+5. **For agentic work, describe the workflow.** Say what the agent did across sessions (which analyses, files or drafts), what you directed, and how you audited it.
+6. **As reviewers and editors, judge the work, not the disclosure.** Treat honest disclosure as a method description. The disclosure penalty only falls if the people evaluating research decide it should.
+
+## 7.3 For students and their instructors
+
+1. **Treat disclosure as part of research training.** Graduate students will meet journal and funder rules soon; course papers and theses are where the habit forms. Use the same structure as in 7.1, not a separate classroom form.
+2. **Ask every student to answer, including "none."** A one-line answer for every paper normalizes the question and removes the stigma of being the one who discloses.
+3. **Keep a contribution log or conversation record from the start of a project.** APA's guide recommends one; it makes the disclosure accurate and gives an instructor something to discuss.
+4. **Assess the quality of the disclosure, not the amount of AI.** Grade whether the student verified AI output and explained their own judgments. Do not lower grades for disclosed, permitted use.
+5. **For theses, agree an AI plan with the committee at the proposal stage** (as at UBC and Toronto), and ask about AI use at the defense, where the student can explain what they did and why.
+6. **An exercise that shows there is no single correct form:** have students describe the same project in two formats, for example a narrative statement and a task-by-extent grid, and compare what each tells a reader.
+
+## 7.4 For journals, programs and institutions
+
+1. **Ask every author one screening question at submission.** A yes-or-no answer costs little, turns concealment into a false answer, and gives the field data on AI use.
+2. **Use a task grid** like Science's that says, for each kind of use, whether a statement is needed and where.
+3. **Require a verification field** alongside tool and task.
+4. **Separate disclosure from evaluation.** Show writing-help statements to reviewers only after the decision; show research-use statements, which reviewers need, in Methods.
+5. **Never treat detector output as sufficient evidence** of undisclosed use.
+6. **At CU Boulder, adopt a thesis and dissertation rule.** The Graduate School specifications are silent, and the Faculty Assembly has asked the Provost to act.
+
+**A worked example.** Two companion files show these proposals applied to one journal, the *Journal of Educational Measurement*: an author-guidelines page (`JEM_AI_policy_author_page.html`) and a working submission step (`JEM_AI_submission_form.html`). The author page sets out a task grid, a reproducibility standard when AI is part of the measurement work (generating items, scoring responses, simulating respondents), a rule against entering secure test items or identifiable examinee data into tools that retain inputs, and a three-year record-keeping requirement. The form asks every author the screening question, collects tool, dates, task and verification for each use, and drafts the Acknowledgments and Methods statements for the author to edit. Both are prototypes, not JEM policy.
+
+# 8. What to watch
+
+- The **STM/COPE Global Reporting Standard for AI Disclosure in Research**, whose final draft consultation is planned for late 2026. A shared vocabulary of tasks and placements would reduce the variation in @fig-grid.
+- **Whether journals keep diverging**, with computer science narrowing what must be disclosed and biomedicine widening it.
+- **Whether CU Boulder acts** on the Faculty Assembly's April 2026 motion, and whether programs such as the School of Education write their own guidelines.
+- **New evidence** on the gap between disclosed and actual use, including detector-based estimates of AI text in dissertations (one working paper estimates 29% of 2026 US STEM dissertations; [NBER w35859](https://www.nber.org/papers/w35859)).
+
+# About this report: AI Use Disclosure
+
+This report follows its own proposal in 7.1.
+
+- **AI Tools.** Claude Code (Claude Opus 5.5, Anthropic), desktop app, November 5–6, 2026. The files Derek Briggs gave the AI included a file of instructions; PDFs of GAIDeT, GUIDE-LLM, CRediT-AIR, Kobak et al. (2025) and Science's AI usage guidelines of September 1, 2026; and the text of the COPE statement. On December 1, 2026, Claude Code (Claude Fable 5.2) replaced the table in 7.1 with the version Derek Briggs wrote for a blog post, and added this list of files.
+- **Quantity.** Derek Briggs set the questions, scope and position, supplied the core readings and several primary documents, and directed two rounds of revision. AI agents searched the web and wrote research notes (six parallel tracks); one agent drafted the first version; Claude revised it into this version and wrote the R code for the figures. Nearly all of the text was drafted by AI under that direction.
+- **Quality.** On a first version of this report, two independent AI agents that took no part in the research checked 104 cited claims against the cited pages: 88 were confirmed, 15 partly confirmed and corrected, none contradicted, and 1 could not be reached. Claude checked three further sources itself and read the COPE statement, Science's grid, GAIDeT, GUIDE-LLM, CRediT-AIR and Kobak et al. in full. This version of the report, revised after feedback from Derek, reuses those checked claims. Not independently checked: the cell codings in @fig-grid, the placements in @fig-thesis (Columbia was added for this version) and @fig-map, and the proposals in Section 7, which are argument rather than findings. Claims not confirmed at a primary source are listed in Appendix A. The distinction being made between quantity and quality of AI use, and the premise behind Section 7 of this report, all originate from Derek Briggs.
+- **Evidence.** The research notes and the check results are kept with the course files and are available on request; a transcript of all human-AI interactions has been saved and is available for review.
+- **Responsibility.** Derek Briggs takes responsibility for all content. Errors found after publication will be corrected in a dated new version.
+
+# Appendix A: Claims not confirmed at a primary source
+
+- ACM's June 2026 date for dropping writing-help disclosure: secondary report (the current policy was read).
+- arXiv's one-year bans for unchecked AI content (May 2026): news reports only.
+- OUP's widening of disclosure to all work leading to publication: *Times Higher Education* report.
+- Wu et al. (2025), 60% of PhD students not declaring: the article page could not be reached in the check.
+- Resnik & Hosseini's threshold of "intentional and substantial" use: secondary summaries.
+- Nature's 2025 survey figures (about 90% find AI editing ethical; 35% accept it without disclosure): reported in an editorial. Two incompatible "65%" figures from the same survey circulate; neither is used here.
+- Schilke & Reimann: whether the study compared voluntary with mandatory disclosure is disputed between the abstract and the university news release.
+- COPE statement date (February 2023): search summary; the statement itself is undated.
+- Global Reporting Standard timing: conference slides and a partner page disagree.
+- APA's September 2025 change to its chat-citation format, and Chicago Manual of Style 14.112 on AI: university library guides.
+- Absences not confirmed by a direct statement: AI policies at the CU Boulder School of Education, ProQuest, AERA (grants) and EdArXiv.
+- @fig-grid: cells marked "Not stated" mean the policy page read does not address that use, not that the venue has no view.
+
+# Appendix B: Sources
+
+Sources cited in the text, figures or Appendix A. Each source name links to the page read. All were retrieved on November 5, 2026. "Undated" means the page shows no date.
+
+| Source | Source's own date |
+|---|---|
+| [Suchikova et al., GAIDeT, Accountability in Research 33(3) (PDF read in full)](https://www.tandfonline.com/doi/full/10.1080/08989621.2025.2544331) | 2026 (online 2025) |
+| [GAIDeT Declaration Generator](https://panbibliotekar.github.io/gaidet-declaration/) | Undated |
+| [Bianchini & Coroama, CRediT-AIR, arXiv 2611.02996](https://arxiv.org/html/2611.02996) | 2026-11-02 |
+| [Feuerriegel et al., GUIDE-LLM, Nature Human Behaviour 10, 1182-1186 (PDF read in full)](https://www.nature.com/articles/s41562-026-02492-7) | 2026-06-09 |
+| [Briggs, blog post with narrative disclosure and Domingue scale](https://derekcbriggs.github.io/posts/2026-08-19_Agentic%20AI/) | 2026-08-19 |
+| [Kobak et al., Science Advances 11, eadt3813 (supplied reading)](https://www.science.org/doi/10.1126/sciadv.adt3813) | 2025-07-02 |
+| [Weaver, AID Framework guide, University of Waterloo](https://subjectguides.uwaterloo.ca/AIDFramework) | Updated 2026-01-22 |
+| [Wahle et al., AI Usage Cards, arXiv 2303.03886](https://arxiv.org/abs/2303.03886) | 2023-02-16 (v2 2023-05-09) |
+| [IBM Research, AI Attribution Toolkit](https://www.research.ibm.com/blog/AI-attribution-toolkit) | May 2025 |
+| [STM, Classification of AI Use in Manuscript Preparation](https://s3.eu-west-2.amazonaws.com/stm.offloadmedia/wp-content/uploads/2025/04/23020709/STM_AI_Classification_Recs_19_Sept2025-1.pdf) | 2025-09-19 |
+| [STM, Global Reporting Standard announcement](https://stm-assoc.org/ai-disclosure-in-research-towards-a-global-reporting-standard/) | 2026-07-28 |
+| [Piochi, ICML 2026 poster](https://icml.cc/media/icml-2026/Slides/73459.pdf) | 2026 |
+| [TRIPOD-LLM, Oxford ORA record](https://ora.ox.ac.uk/objects/uuid:5872cf1d-fc00-489f-8a9f-fd5de804723b) | 2025-01-08 |
+| [infoDOCKET on Resnik & Hosseini (secondary source)](https://www.infodocket.com/2025/03/26/journal-article-disclosing-artificial-intelligence-use-in-scientific-research-and-publication-when-should-disclosure-be-mandatory-optional-or-unnecessary/) | 2025-03-26 |
+| [Educational Researcher submission guidelines](https://journals.sagepub.com/author-instructions/EDR) | Undated |
+| [Journal of Educational Measurement author guidelines](https://onlinelibrary.wiley.com/page/journal/17453984/homepage/forauthors.html) | Undated |
+| [EM:IP author guidelines](https://onlinelibrary.wiley.com/page/journal/17453992/homepage/forauthors.html) | Undated |
+| [APA journals generative AI policy](https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai) | Updated August 2025 |
+| [Sage AI policy](https://www.sagepub.com/journals/publication-ethics-policies/artificial-intelligence-policy) | Undated |
+| [Wiley AI guidelines](https://www.wiley.com/en-gb/publish/article/ai-guidelines/) | Not recorded |
+| [Wiley press release on guidelines and ExplanAItions survey](https://newsroom.wiley.com/press-releases/press-release-details/2025/New-Wiley-Guidelines-Give-Researchers-Clear-Path-Forward-in-Responsible-AI-Use/default.aspx) | 2025-10-28 |
+| [Elsevier generative AI policies for journals](https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals) | June 2026 |
+| [OUP news, AI disclosure guidance and survey](https://corp.oup.com/news/supporting-researchers-to-disclose-ai-use-with-confidence/) | 2026-09-10 |
+| [OUP, Policy on AI use and disclosure for Oxford Journals authors](https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ai-principles-for-oxford-journals/policy-on-ai-use-and-disclosure-for-oxford-journals-authors) | Updated 2026-07-13 |
+| [ICMJE, AI use by authors](https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html) | January 2026 |
+| [COPE position statement, Authorship and AI tools (official text)](https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools) | Undated (Feb 2023 per search summary) |
+| [WAME recommendations](https://wame.org/page3.php?id=106) | 2023-05-31 |
+| [JAMA instructions for authors](https://jamanetwork.com/journals/jama/pages/instructions-for-authors) | 2026-09-08 |
+| [ACM authorship FAQ](https://www.acm.org/publications/policies/frequently-asked-questions) | Undated |
+| [NeurIPS 2026 Main Track Handbook](https://neurips.cc/Conferences/2026/MainTrackHandbook) | 2026 |
+| [TechCrunch on arXiv bans (secondary source)](https://techcrunch.com/2026/05/16/research-repository-arxiv-will-ban-authors-for-a-year-if-they-let-ai-do-all-the-work) | 2026-05-16 |
+| [Agents4Science](https://agents4science.stanford.edu) | 2025-10-22 |
+| [NIH NOT-OD-25-132](https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html) | 2025-07-17 |
+| [NSF notice on generative AI](https://www.nsf.gov/news/notice-to-the-research-community-on-ai) | 2023-12-14 (updated 2026-05-21) |
+| [University of Arizona CALES staff email (secondary source)](https://list.cals.arizona.edu/pipermail/staff/2026-April/000238.html) | 2026-04-02 |
+| [US Department of Education Common Instructions, 90 FR 42234](https://www.govinfo.gov/content/pkg/FR-2025-08-29/html/2025-16571.htm) | 2025-08-29 |
+| [IES FY2027 RFA 84.305S](https://ies.ed.gov/sites/default/files/ies/document/2026/08/2027_84305S.pdf) | 2026-08-06 |
+| [Spencer Foundation generative AI policy](https://www.spencer.org/resources/policy-on-the-use-of-generative-ai-at-the-spencer-foundation) | Undated |
+| [NEH AI policy for grant proposals](https://neh.gov/sites/default/files/2025-01/NEH.AI_.Policy-10.23.24.pdf) | October 2024 |
+| [ORI guidance on generative AI](https://ori.hhs.gov/sites/default/files/2026-08/ORI%20Generative%20Artificial%20Intelligence%20Guidance_final_0.pdf) | August 2026 |
+| [Crowell & Moring client alert (secondary source)](https://www.crowell.com/en/insights/client-alerts/oris-guidance-on-ai-misconduct-disclose-verify-and-preserve-or-face-consequences) | Not recorded |
+| [EC Living Guidelines, fourth version](https://research-and-innovation.ec.europa.eu/document/download/2b6cf7e5-36ac-41cb-aab5-0d32050143dc_en) | 2026-10-15 |
+| [Wellcome generative AI policy](https://wellcome.org/research-funding/guidance/policies-grant-conditions/use-of-generative-ai) | 2026-04-08 |
+| [CU Boulder Graduate School thesis specifications](https://www.colorado.edu/graduateschool/academics/thesis-dissertation-submission/specifications-preparation-masters-theses-doctoral) | Revised 2018, 2023, 2026 |
+| [CU Boulder Provost, AY 2025-26 academic instruction guidance](https://www.colorado.edu/cmditechexperience/media/1066) | 2025-08-01 |
+| [CU Boulder Student Life, AI and the Honor Code](https://www.colorado.edu/studentlife/ai-honor-code) | 2026-07-31 |
+| [BFA Academic Technologies Committee guidelines v1.0](https://www.colorado.edu/bfa/media/1699) | 2026-03-27 |
+| [BFA Assembly minutes](https://www.colorado.edu/bfa/bfa-assemblyminutes-apr232026-approved) | 2026-04-23 |
+| [Stanford generative AI policy guidance](https://communitystandards.stanford.edu/generative-ai-policy-guidance) | 2026-10-15 (fetch-tool summary) |
+| [Harvard GSE AI policy](https://registrar.gse.harvard.edu/learning/policies-forms/ai-policy) | Undated |
+| [Columbia University Provost, AI policy](https://provost.columbia.edu/content/office-senior-vice-provost/ai-policy) | Undated |
+| [Illinois Graduate College AI guidance](https://grad.illinois.edu/academics/thesis-dissertation/stage-1-development/ai-guidance) | Undated |
+| [University of Georgia thesis AI policy](https://grad.uga.edu/policy-on-use-of-generative-ai-in-theses-and-dissertations/) | 2024-01-18 |
+| [University of Toronto SGS AI guidance](https://www.sgs.utoronto.ca/about/guidance-on-the-use-of-generative-artificial-intelligence/) | Updated 2026-09-09 |
+| [UBC thesis style guides](https://www.grad.ubc.ca/current-students/dissertation-thesis-preparation/style-guides-computer-tools) | Undated |
+| [Oxford MPLS generative AI guidance](https://www.mpls.ox.ac.uk/graduate-school/information-for-postgraduate-research-students/generative-ai) | Undated (effective Trinity Term 2026) |
+| [UCL Doctoral School, authorship and generative AI](https://www.ucl.ac.uk/study/doctoral-school/regulations/essential-procedures-and-policies/transparency-authorship-and-generative-ai-doctoral-research) | Undated |
+| [University of Melbourne GenAI FAQs for graduate researchers](https://students.unimelb.edu.au/academic-skills/graduate-research-services/genai-for-graduate-researchers-faqs) | Undated |
+| [APA AI Contribution Statement Guide](https://apastyle.apa.org/instructional-aids/ai-contribution-statement.pdf) | 2026-09-01 |
+| [MLA, Beyond Citation](https://style.mla.org/describing-ai-use/) | 2025-08-13 |
+| [TCU guide to Chicago 18th edition on AI (secondary source)](https://wrt.tcu.edu/wp-content/uploads/2026/06/Generative-AI-References-in-Chicago-Style-18th-Edition.pdf) | June 2026 |
+| [AI Assessment Scale website](https://aiassessmentscale.com/) | Undated |
+| [Bridgeman & Liu, Sydney two-lane FAQ](https://educational-innovation.sydney.edu.au/teaching@sydney/?p=21264) | 2024-07-02 (updated 2026-04-21) |
+| [He & Bu, arXiv 2512.06705](https://arxiv.org/abs/2512.06705) | 2025-12-07 (v2 2026-01-20) |
+| [Perlis et al., JAMA research letter](https://jamanetwork.com/journals/jama/fullarticle/2844499) | 2026-01-28 |
+| [AlFayyad et al., BMJ Group disclosures (abstract)](https://peerreviewcongress.org/abstract/authors-self-disclosed-use-of-artificial-intelligence-in-research-submissions-to-49-bmj-group-biomedical-journals/) | 2025 |
+| [Liang et al., arXiv 2404.01268](https://arxiv.org/abs/2404.01268) | 2024-04-01 |
+| [Gray, arXiv 2512.01560](https://arxiv.org/abs/2512.01560) | 2025-12-01 |
+| [Elsevier, Researcher of the Future 2025](https://www.elsevier.com/en-in/connect/how-ai-is-transforming-researchers-daily-work) | 2026-01-12 |
+| [Hosseini, Gordijn, Kaebnick & Holmes, Research Ethics](https://doras.dcu.ie/31432/1/hosseini-et-al-2025-disclosing-generative-ai-use-for-writing-assistance-should-be-voluntary.pdf) | 2025 |
+| [Staiman, Scholarly Kitchen, Part 1](https://scholarlykitchen.sspnet.org/2026/01/27/why-authors-arent-disclosing-ai-use-and-what-publishers-should-not-do-about-it/) | 2026-01-27 |
+| [Staiman, Scholarly Kitchen, Part 2](https://scholarlykitchen.sspnet.org/2026/02/03/why-authors-arent-disclosing-ai-use-and-what-publishers-should-not-do-about-it-part-2/) | 2026-02-03 |
+| [BaHammam editorial on Nature survey (secondary source)](https://www.dovepress.com/the-transparency-paradox-why-researchers-avoid-disclosing-ai-assistanc-peer-reviewed-fulltext-article-NSS) | 2025-10-08 |
+| [Hartberg, Chronicle of Higher Education](https://www.chronicle.com/article/ai-writing-disclosures-are-a-joke-heres-how-to-improve-them) | 2025-08-15 |
+| [Ans et al., Perspectives on Medical Education](https://doi.org/10.5334/pme.2431) | 2026-03-05 |
+| [Turner, I'm Skeptical of AI Disclosures](https://blog.stephenturner.us/p/ai-disclosures) | 2026-10-17 |
+| [Liang et al., GPT detectors are biased, Patterns](https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/) | 2023-07-10 |
+| [Washington State University Provost memo](https://provost.wsu.edu/documents/2026/02/cancellation-of-turnitin-ai-detection-software_memo-to-instructors_provost-office_spring-2026.pdf) | 2026-02-11 |
+| [Webb-Davies, Oxford AI Competency Centre](https://oerc.ox.ac.uk/ai-centre/ai-centre-news/opinion-piece-ai-disclosure-maybe-its-nunya) | 2025-09-28 |
+| [University of Arizona news on Schilke & Reimann](https://news.arizona.edu/news/disclosing-ai-use-can-backfire-research-shows) | Not recorded |
+| [Schilke & Reimann abstract, IDEAS/RePEc](https://ideas.repec.org/a/eee/jobhdp/v188y2025ics0749597825000172.html) | 2025 |
+| [Li, Liang, Peng & Yin, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.279.pdf) | 2024 |
+| [Times Higher Education on OUP survey (secondary source)](https://www.timeshighereducation.com/news/researchers-not-fully-disclosing-ai-use-oup-survey-reveals) | 2026-09-11 |
+| [Gonsalves, Assessment & Evaluation in Higher Education](https://doi.org/10.1080/02602938.2024.2415654) | 2024-10-22 |
+| [Wu, Moorhouse, Wan & Wu, Journal of English for Academic Purposes](https://doi.org/10.1016/j.jeap.2025.101612) | 2025-12-08 |
+| [Reyes Elizondo & Tarras, Leiden Madtrics](https://www.leidenmadtrics.nl/articles/why-ai-transparency-is-not-enough) | 2025-10-15 |
+| [Beel, ACM's new AI policy discussed](https://recommender-systems.com/news/2026/06/09/acm-new-ai-policy-discussed/) | 2026-06-09 |
+| [Gross, Shvadron & Zhang, NBER w35859](https://www.nber.org/papers/w35859) | October 2026 |
+| [Science journals editorial policies](https://www.science.org/content/page/science-journals-editorial-policies) | Undated |
+| [Science journals' guidelines for AI usage (PDF linked from the editorial policies page; read in full)](https://www.science.org/content/page/science-journals-editorial-policies) | 2026-09-01 |
+| [PLOS, Ethical publishing practice (AI use disclosures)](https://journals.plos.org/plosone/s/ethical-publishing-practice) | Undated |
+| [UKRI, Use of generative AI in application preparation and assessment](https://www.ukri.org/publications/generative-artificial-intelligence-in-application-and-assessment-policy/use-of-generative-artificial-intelligence-in-application-preparation-and-assessment/) | 2024-09-23 |
+| [ERC Scientific Council, position on AI](https://erc.europa.eu/news-events/news/current-position-erc-scientific-council-ai) | 2023-12-01 (updated 2026-03-25) |
+| [UK funders' joint statement on generative AI](https://wellcome.org/about-us/positions-and-statements/joint-statement-generative-ai) | 2023-09 (revised 2026-06) |
+| [Canada Tri-Agency guidance on AI in grant proposals](https://www.science.gc.ca/site/science/en/interagency-research-funding/policies-and-guidelines/guidance-use-artificial-intelligence-development-and-review-research-grant-proposals) | Modified 2026-10-30 |

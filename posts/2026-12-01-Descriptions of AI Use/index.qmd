@@ -1,0 +1,571 @@
+---
+title: "Going from Disclosing AI Use to Describing It"
+date: 2026-12-01
+categories: [AI Literacy, AI Ethics, Research Workflow, Teaching]
+description: "Disclosing AI use tells a reader whether AI was used. Describing it tells them how. A five-element framework, three examples from my own manuscripts, and resources for journal editors, instructors and students."
+image: thumbnail.jpeg
+toc-depth: 3
+title-block-banner: true
+body-classes: dai-post
+resources:
+  - "AI_use_disclosure_report.html"
+  - "AI_use_disclosure_report.docx"
+  - "JEM_AI_policy_author_page.html"
+  - "JEM_AI_submission_form.html"
+  - "Describing AI Use on a Written Assignment.docx"
+  - "Describing AI Use on a Written Assignment.pdf"
+  - "Transcript_Exporter_Bookmarklets.html"
+  - "alpoge.jpeg"
+  - "Claude.jpeg"
+  - "Georg_Friedrich_Bernhard_Riemann.jpeg"
+---
+
+```{=html}
+<style>
+/* ===== Styles for this post only (every rule starts with .dai-post) ===== */
+body.dai-post {
+  --dai-teal: #0891b2;
+  --dai-purple: #7c3aed;
+  --dai-ink: #1e293b;
+  --dai-muted: #5b6b80;
+  --dai-surface: #ffffff;
+  --dai-soft: #f1f5f9;
+  --dai-line: #e2e8f0;
+  --dai-shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
+  --dai-e1: #0891b2;
+  --dai-e2: #2a7fc6;
+  --dai-e3: #4a6cd9;
+  --dai-e4: #6355e4;
+  --dai-e5: #7c3aed;
+}
+body.dai-post.quarto-dark {
+  --dai-teal: #22d3ee;
+  --dai-purple: #a78bfa;
+  --dai-ink: #e2e8f0;
+  --dai-muted: #a3b1c6;
+  --dai-surface: #1e293b;
+  --dai-soft: #172033;
+  --dai-line: #334155;
+  --dai-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --dai-e1: #22d3ee;
+  --dai-e2: #4cb8f5;
+  --dai-e3: #7aa2f7;
+  --dai-e4: #9d94fa;
+  --dai-e5: #b79cfb;
+}
+
+/* Title banner */
+.dai-post .quarto-title-banner {
+  background: linear-gradient(135deg, #0e7490 0%, #4f46e5 55%, #6d28d9 100%) !important;
+  color: #fff !important;
+  padding-top: 2.75rem;
+  padding-bottom: 1.75rem;
+}
+.dai-post .quarto-title-banner .title { color: #fff; font-weight: 700; letter-spacing: -0.01em; }
+.dai-post .quarto-title-banner .description,
+.dai-post .quarto-title-banner .description p { color: rgba(255, 255, 255, 0.92); font-size: 1.05rem; max-width: 46rem; }
+.dai-post .quarto-title-banner .quarto-category {
+  color: #fff; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px;
+  padding: 0.15rem 0.7rem; opacity: 1; background: rgba(255, 255, 255, 0.10);
+}
+
+/* Section headings */
+.dai-post main section.level2 { margin-top: 3rem; }
+.dai-post main h2 {
+  padding-bottom: 0.45rem;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--dai-teal), var(--dai-purple) 45%, transparent 85%) 1;
+}
+
+/* Quotations (the site default is gray italic, which is hard to read on a dark page) */
+.dai-post main blockquote { color: var(--dai-ink); border-left-color: var(--dai-teal); }
+
+/* Portrait row */
+.dai-post .dai-trio {
+  display: flex; justify-content: center; align-items: flex-start;
+  gap: clamp(0.4rem, 2.5vw, 1.6rem);
+  margin: 0.5rem auto 2.25rem;
+}
+.dai-post .dai-face { margin: 0; text-align: center; flex: 0 1 180px; min-width: 0; }
+.dai-post .dai-face img {
+  display: block; width: 100%; max-width: 180px; margin: 0 auto;
+  aspect-ratio: 1 / 1; object-fit: cover; object-position: center 12%;
+  border-radius: 20px; border: 4px solid var(--dai-surface);
+  box-shadow: var(--dai-shadow);
+}
+.dai-post .dai-face figcaption { margin-top: 0.7rem; line-height: 1.3; }
+.dai-post .dai-face figcaption strong { display: block; color: var(--dai-ink); font-size: 1rem; }
+.dai-post .dai-face figcaption span { display: block; color: var(--dai-muted); font-size: 0.82rem; }
+.dai-post .dai-op {
+  flex: 0 0 auto; align-self: flex-start;
+  margin-top: clamp(1.6rem, 9vw, 4.2rem);
+  font-size: clamp(1.3rem, 4vw, 2.2rem); line-height: 1; font-weight: 300;
+  color: var(--dai-purple);
+}
+
+/* Disclosure compared with description */
+.dai-post .dai-shift {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: stretch;
+  margin: 2rem 0 0.5rem;
+}
+.dai-post .dai-shift-card {
+  border-radius: 16px; padding: 1.15rem 1.3rem 1.1rem;
+  border: 1px solid var(--dai-line); background: var(--dai-soft);
+}
+.dai-post .dai-shift-card p { margin: 0; color: var(--dai-muted); font-size: 0.93rem; line-height: 1.55; }
+.dai-post .dai-shift-card .dai-kicker {
+  display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--dai-muted); margin-bottom: 0.35rem;
+}
+.dai-post .dai-shift-card .dai-big {
+  font-size: 1.4rem; font-weight: 700; line-height: 1.25; color: var(--dai-ink); margin-bottom: 0.5rem;
+}
+.dai-post .dai-shift-card.dai-to {
+  background: linear-gradient(135deg, rgba(8, 145, 178, 0.12), rgba(124, 58, 237, 0.14));
+  border-color: transparent; box-shadow: var(--dai-shadow);
+}
+.dai-post .dai-shift-card.dai-to .dai-kicker { color: var(--dai-teal); }
+.dai-post .dai-shift-card.dai-to p { color: var(--dai-ink); }
+.dai-post .dai-shift-arrow { align-self: center; font-size: 1.8rem; color: var(--dai-purple); }
+
+/* Framework table */
+.dai-post .dai-framework { margin: 1.5rem 0 2rem; }
+.dai-post .dai-framework table {
+  width: 100%; margin: 0; border: 0; border-collapse: separate; border-spacing: 0 0.65rem;
+  counter-reset: dai-el; --bs-table-bg: transparent; --bs-table-accent-bg: transparent;
+}
+.dai-post .dai-framework table > thead > tr > th {
+  border: 0; padding: 0 1rem 0.1rem; background: transparent; box-shadow: none;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--dai-muted);
+}
+.dai-post .dai-framework table > tbody > tr { counter-increment: dai-el; }
+.dai-post .dai-framework table > tbody > tr > td {
+  background: var(--dai-surface); box-shadow: none; color: var(--dai-ink);
+  border: 0; border-top: 1px solid var(--dai-line); border-bottom: 1px solid var(--dai-line);
+  padding: 0.95rem 1rem; vertical-align: top; line-height: 1.5;
+}
+.dai-post .dai-framework table > tbody > tr > td:first-child {
+  border-left: 6px solid var(--dai-c); border-radius: 14px 0 0 14px; width: 30%;
+}
+.dai-post .dai-framework table > tbody > tr > td:first-child::before {
+  content: counter(dai-el);
+  display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem;
+  margin-right: 0.6rem; border-radius: 50%;
+  background: var(--dai-c); color: #fff; font-size: 0.85rem; font-weight: 700;
+}
+.dai-post.quarto-dark .dai-framework table > tbody > tr > td:first-child::before { color: #0f172a; }
+.dai-post .dai-framework table > tbody > tr > td:last-child {
+  border-right: 1px solid var(--dai-line); border-radius: 0 14px 14px 0;
+  color: var(--dai-muted); width: 30%;
+}
+.dai-post .dai-framework table > tbody > tr:nth-child(1) { --dai-c: var(--dai-e1); }
+.dai-post .dai-framework table > tbody > tr:nth-child(2) { --dai-c: var(--dai-e2); }
+.dai-post .dai-framework table > tbody > tr:nth-child(3) { --dai-c: var(--dai-e3); }
+.dai-post .dai-framework table > tbody > tr:nth-child(4) { --dai-c: var(--dai-e4); }
+.dai-post .dai-framework table > tbody > tr:nth-child(5) { --dai-c: var(--dai-e5); }
+
+/* Two-column version of the framework table (Alpöge's remark) */
+.dai-post .dai-scorecard table > tbody > tr > td:first-child { width: 24%; }
+.dai-post .dai-scorecard table > tbody > tr > td:last-child { width: auto; color: var(--dai-ink); }
+
+/* Example tabs */
+.dai-post .panel-tabset .nav-tabs { border-bottom: 2px solid var(--dai-line); gap: 0.25rem; }
+.dai-post .panel-tabset .nav-tabs .nav-link {
+  border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; border-radius: 0;
+  color: var(--dai-muted); font-weight: 600; background: transparent;
+}
+.dai-post .panel-tabset .nav-tabs .nav-link:hover { color: var(--dai-teal); text-decoration: none; }
+.dai-post .panel-tabset .nav-tabs .nav-link.active {
+  color: var(--dai-teal); border-bottom-color: var(--dai-teal); background: transparent;
+}
+.dai-post .panel-tabset .tab-content { border: 0; padding: 1.1rem 0 0; }
+.dai-post .dai-example .dai-venue {
+  display: inline-block; font-weight: 700; color: var(--dai-ink);
+  padding: 0.2rem 0.8rem; border-radius: 999px;
+  background: var(--dai-soft); border: 1px solid var(--dai-line); font-size: 0.9rem;
+}
+.dai-post .dai-example blockquote {
+  font-style: normal; color: var(--dai-ink);
+  background: var(--dai-surface);
+  border: 1px solid var(--dai-line); border-left: 5px solid var(--dai-teal);
+  border-radius: 0 14px 14px 0;
+  padding: 1.1rem 1.35rem; margin: 0.9rem 0 0.5rem;
+  font-size: 0.96rem; line-height: 1.7;
+}
+.dai-post .dai-example blockquote p:last-child { margin-bottom: 0; }
+
+/* Resource cards */
+.dai-post .dai-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem; margin: 1.25rem 0 1.75rem;
+}
+.dai-post a.dai-card {
+  display: flex; gap: 0.9rem; align-items: flex-start;
+  padding: 1rem 1.1rem; border: 1px solid var(--dai-line); border-radius: 14px;
+  background: var(--dai-surface); color: var(--dai-ink); text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.dai-post a.dai-card:hover, .dai-post a.dai-card:focus-visible {
+  transform: translateY(-3px); border-color: var(--dai-teal);
+  box-shadow: 0 10px 26px rgba(8, 145, 178, 0.18);
+  color: var(--dai-ink); text-decoration: none;
+}
+.dai-post .dai-card-icon {
+  flex: 0 0 2.6rem; height: 2.6rem; display: grid; place-items: center;
+  border-radius: 10px; color: #fff; font-size: 1.25rem;
+  background: linear-gradient(135deg, #0891b2, #7c3aed);
+}
+.dai-post .dai-card-title { display: block; font-weight: 700; line-height: 1.35; }
+.dai-post .dai-card-meta {
+  display: block; margin-top: 0.3rem; font-size: 0.78rem; color: var(--dai-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Pull quote */
+.dai-post main blockquote.dai-pullquote {
+  position: relative; max-width: 42rem; margin: 2rem auto 1.5rem;
+  padding: 1.6rem 1.75rem 1.3rem 3.9rem;
+  border: 0; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(8, 145, 178, 0.11), rgba(124, 58, 237, 0.13));
+  font-family: Georgia, "Times New Roman", serif; font-style: italic;
+  font-size: 1.28rem; line-height: 1.6; color: var(--dai-ink);
+}
+.dai-post blockquote.dai-pullquote::before {
+  content: "\201C"; position: absolute; left: 0.95rem; top: 0.35rem;
+  font-size: 4.4rem; line-height: 1; font-style: normal; color: var(--dai-purple); opacity: 0.55;
+}
+.dai-post blockquote.dai-pullquote p { margin: 0; }
+.dai-post blockquote.dai-pullquote cite {
+  display: block; margin-top: 0.9rem; font-style: normal; font-size: 0.85rem;
+  font-family: var(--bs-body-font-family); color: var(--dai-muted);
+}
+
+/* The instructions file shown as plain text */
+.dai-post pre.dai-file {
+  white-space: pre-wrap; overflow-wrap: anywhere; margin: 0;
+  padding: 1rem 1.15rem; border-radius: 10px;
+  background: var(--dai-soft); color: var(--dai-ink); border: 1px solid var(--dai-line);
+  font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; line-height: 1.6;
+}
+
+/* Closing description of AI use */
+.dai-post .dai-statement {
+  border: 1px solid var(--dai-line); border-left: 6px solid var(--dai-purple);
+  border-radius: 0 14px 14px 0; background: var(--dai-soft);
+  padding: 1.1rem 1.35rem; margin: 1.25rem 0 0;
+}
+.dai-post .dai-statement p:last-child { margin-bottom: 0; }
+
+/* Small screens */
+@media (max-width: 700px) {
+  .dai-post .dai-shift { grid-template-columns: 1fr; }
+  .dai-post .dai-shift-arrow { justify-self: center; transform: rotate(90deg); }
+  .dai-post .dai-face figcaption strong { font-size: 0.85rem; }
+  .dai-post .dai-face figcaption span { font-size: 0.72rem; }
+  .dai-post .dai-framework table > thead { display: none; }
+  .dai-post .dai-framework table,
+  .dai-post .dai-framework table > tbody { display: block; }
+  .dai-post .dai-framework table > tbody > tr {
+    display: block; margin-bottom: 0.9rem; overflow: hidden;
+    border: 1px solid var(--dai-line); border-left: 6px solid var(--dai-c);
+    border-radius: 14px; background: var(--dai-surface);
+  }
+  .dai-post .dai-framework table > tbody > tr > td,
+  .dai-post .dai-framework table > tbody > tr > td:first-child,
+  .dai-post .dai-framework table > tbody > tr > td:last-child {
+    display: block; width: auto; border: 0; border-radius: 0; padding: 0.4rem 1rem;
+  }
+  .dai-post .dai-framework table > tbody > tr > td:first-child { padding-top: 0.85rem; }
+  .dai-post .dai-framework table > tbody > tr > td:last-child { padding-bottom: 0.85rem; }
+  .dai-post .dai-framework table > tbody > tr > td:nth-child(2)::before,
+  .dai-post .dai-framework table > tbody > tr > td:nth-child(3)::before {
+    display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--dai-muted);
+  }
+  .dai-post .dai-framework table > tbody > tr > td:nth-child(2)::before { content: "What to report"; }
+  .dai-post .dai-framework table > tbody > tr > td:nth-child(3)::before { content: "Why"; }
+  .dai-post .dai-framework.dai-scorecard table > tbody > tr > td:nth-child(2)::before { content: "What the remark tells us"; }
+  .dai-post main blockquote.dai-pullquote { font-size: 1.1rem; padding-left: 3.2rem; }
+}
+
+/* Print and "Save as PDF": dark title, all three examples, the instructions file opened */
+@media print {
+  .dai-post .quarto-title-banner {
+    background: none !important; color: #1e293b !important; padding-top: 0; padding-bottom: 0.5rem;
+  }
+  .dai-post .quarto-title-banner .title,
+  .dai-post .quarto-title-banner .description,
+  .dai-post .quarto-title-banner .description p { color: #1e293b; }
+  .dai-post .quarto-title-banner .quarto-category { color: #1e293b; border-color: #94a3b8; background: none; }
+  .dai-post .panel-tabset .nav-tabs { display: none !important; }
+  .dai-post .panel-tabset .tab-content > .tab-pane {
+    display: block !important; opacity: 1 !important; margin-bottom: 1.5rem;
+  }
+  .dai-post .panel-tabset .tab-content > .tab-pane::before {
+    display: block; margin-bottom: 0.5rem; font-weight: 700; color: #0e7490;
+  }
+  .dai-post .panel-tabset .tab-content > .tab-pane:nth-child(1)::before { content: "Example 1: limited tasks"; }
+  .dai-post .panel-tabset .tab-content > .tab-pane:nth-child(2)::before { content: "Example 2: revision only"; }
+  .dai-post .panel-tabset .tab-content > .tab-pane:nth-child(3)::before { content: "Example 3: beginning to end"; }
+  .dai-post .callout .callout-collapse.collapse { display: block !important; }
+  .dai-post .dai-framework table > tbody > tr > td:first-child::before,
+  .dai-post .dai-card-icon,
+  .dai-post .dai-shift-card,
+  .dai-post .dai-example .dai-venue,
+  .dai-post blockquote.dai-pullquote,
+  .dai-post .dai-statement { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .dai-post a.dai-card,
+  .dai-post .dai-shift,
+  .dai-post .dai-trio,
+  .dai-post .dai-framework table > tbody > tr,
+  .dai-post blockquote.dai-pullquote { break-inside: avoid; }
+}
+</style>
+```
+
+```{=html}
+<div class="dai-trio">
+  <figure class="dai-face">
+    <img src="alpoge.jpeg" alt="Photograph of Levent Alpöge">
+    <figcaption><strong>Levent Alpöge</strong><span>Mathematician at Anthropic</span></figcaption>
+  </figure>
+  <div class="dai-op" aria-hidden="true">+</div>
+  <figure class="dai-face">
+    <img src="Claude.jpeg" alt="Claude logo">
+    <figcaption><strong>Claude</strong><span>AI model from Anthropic</span></figcaption>
+  </figure>
+  <div class="dai-op" aria-hidden="true">&rarr;</div>
+  <figure class="dai-face">
+    <img src="Georg_Friedrich_Bernhard_Riemann.jpeg" alt="Engraved portrait of Bernhard Riemann">
+    <figcaption><strong>Bernhard Riemann</strong><span>Posed his hypothesis in 1859</span></figcaption>
+  </figure>
+</div>
+```
+
+On November 20, just as I was preparing to leave town for the week of the University of Colorado's fall break surrounding Thanksgiving, word came out (see [here](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/) and [here](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)) that a mathematician at Anthropic, Levent Alpöge, working with Claude, had established a proof of the Riemann Hypothesis. I stupidly imagined this would be headline news for the next week; instead, it didn't even make the front section of the New York Times---it only appeared in a special section devoted to AI coverage. You don't need to be a professional mathematician to have at least heard of the Riemann Hypothesis. It was posed in 1859 by Bernhard Riemann and suggests that there is a hidden pattern in the distribution of prime numbers. For 167 years it stood as the most famous unsolved problem in mathematics. So, you might think that solving it would produce a bit of fanfare even outside mathematical circles. The fact that it has not is just a reminder that it is hard for people to get excited about something they can't understand or explain.
+
+I was struck by an [interview with James Maynard](https://youtu.be/FMJrEzK1wz4), a Fields Medalist and expert on prime numbers at Oxford University, following the announcement. Maynard was asked how he had reacted upon hearing the news, and he shared that his initial reaction was fear that if AI had been used to come up with the proof, the logic involved might be impossible for him to understand. It's easy to see why---what Alpöge released along with his four-page announcement (entitled simply "[remark.pdf](https://alpo.ge/remark.pdf)") was a Lean library comprising 17 million---million!---lines of code, and if this were to be converted to a document, Alpöge found it would take up 250,000 pages. Fortunately for Maynard and the rest of us, it appears that the key elements of the arguments rely on concepts that would be sensible to any professional mathematician with time and effort. For one of the better explainer videos out there, see this [one](https://youtu.be/lcloABsM2N4).
+
+This brings me to the focus of this blog post: formal descriptions of AI use. Describing how one has used AI to create a written product or digital artifact goes beyond "disclosure" of AI use, and it serves a different---and in my view, better---purpose. The word disclosure has a negative, legalistic connotation, so it is little wonder that people recoil from it. It requires that we take something private and make it public, but only to prevent a sticky situation from arising if it were discovered by another party. In contrast, a description of AI use shifts the focus from whether or not AI was used to *how* it was used. The reason we should care about this is that without knowing how AI was used, it may become impossible to fully understand how an important outcome was accomplished. In my view this applies equally well to Levent Alpöge solving the Riemann Hypothesis; to authors submitting a journal manuscript for peer review; and to students submitting a research project write-up to their course instructors.
+
+```{=html}
+<div class="dai-shift" role="group" aria-label="Disclosure compared with description">
+  <div class="dai-shift-card dai-from">
+    <span class="dai-kicker">Disclosure</span>
+    <p class="dai-big">Was AI used?</p>
+    <p>Takes something private and makes it public, to prevent a sticky situation if it were discovered by another party.</p>
+  </div>
+  <div class="dai-shift-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+  <div class="dai-shift-card dai-to">
+    <span class="dai-kicker">Description</span>
+    <p class="dai-big"><em>How</em> was AI used?</p>
+    <p>Makes it possible to understand how an important outcome was accomplished.</p>
+  </div>
+</div>
+```
+
+## A Framework for Describing AI Use
+
+A good description of AI use should always contain five elements. The first is a statement about the specific **AI tools** that were used and the context that was provided to the tools. The second element focuses on the **quantity** of AI use---what distinct tasks were delegated to the AI, and how much of each task did the AI complete? The third element focuses on the **quality** of AI use---how was human judgment exercised? What was the nature of the iteration and interaction between human and AI in the process of completing this project? The fourth element is the **evidence** that is available to enable a third party to assess the quantity and quality of AI use. The fifth and last element is a statement by the humans involved accepting **responsibility** for the accuracy of an AI-derived output. The framework can be represented by the table below.
+
+::: {.dai-framework}
+
+| Element | What to report | Why |
+|---|---|---|
+| **AI Tools** | Name, version, interface, dates; files or data given to the AI | Models change rapidly over time |
+| **Quantity: what and how much** | Distinct tasks the AI did, possibly from a fixed list; what you delegated | Separates a spelling check from a drafted section |
+| **Quality: judgment and verification** | What you decided, and how you checked AI output | Indicates the extent to which the human was in the loop |
+| **Evidence** | What records of your AI interaction exist (prompts, logs, transcripts) and where to find them | Lets an instructor, editor, examiner, or reader check the claims |
+| **Responsibility** | A sentence in which you accept responsibility for accuracy | This is the one point on which all AI use policies agree |
+
+:::
+
+## Some Examples of Descriptions of AI Use
+
+Here are the Descriptions of AI Use I included for three recent journal manuscript submissions. These descriptions vary in detail as a function of the degree to which AI use was involved in the process and final product. In the first example, AI was only used for limited tasks in support of the submission and revision of the manuscript; in the second example, AI was used more extensively, but only in the process of revising a manuscript that was initially created without any AI use; in the third example, AI was used collaboratively from beginning to end, and was the subject of a prior [blog post](../2026-08-19_Agentic%20AI/). The third example necessarily has the longest description of AI use.
+
+::: {.panel-tabset}
+
+## Example 1: limited tasks
+
+::: {.dai-example}
+
+[Teaching Educational Research Methods]{.dai-venue}
+
+> A complete draft of this manuscript was written and revised by the human co-authors between May and August of 2026. ChatGPT 5.6 Sol was then used to provide a critical review. Suggestions from this review led to copy edits. Sol was used to draft initial text in the abstract, the text under the section "Pedagogical Framework" (following explicit instructions from author 1), and the text in the final paragraph of the manuscript. Claude Fable 5.1 was enlisted to perform a second critical review, which led to copy edits and a few minor suggestions that author 1 implemented. During revision, Claude Fable 5.2 was used to proofread the authors' changes, suggest minor edits in response to reviewer comments, convert Figure 3 from a screenshot to text, recapture Figure 1, and draft the response to reviewers; the authors reviewed all of this work before submission and assume full responsibility for its content. The full transcripts of our AI interactions have been saved and are available upon request.
+
+:::
+
+## Example 2: revision only
+
+::: {.dai-example}
+
+[AERA Open]{.dai-venue}
+
+> All research and writing of the original manuscript submitted by the authors was done without any use of AI. The authors used Claude Fable 5.1 to assist with the revision of this manuscript. Claude was used as an expedient way to implement the Difference in Differences approach suggested by Reviewer 3, along with an associated event history analysis. It was also used to (a) find and correct errors in the R code used to develop the original manuscript, (b) develop a strategy and suggest text in the introduction, methods and findings sections that would help to address issues raised by the manuscript reviewers, and (c) ensure that responses to reviewers could be indexed to the relevant sections in the revised manuscript. The authors reviewed and checked the code and content generated by Claude for accuracy and take full responsibility for the submitted document. The full transcript of Claude interactions has been saved and is available upon request.
+
+:::
+
+## Example 3: beginning to end
+
+::: {.dai-example}
+
+[Journal of Educational Measurement]{.dai-venue}
+
+> The original version of this manuscript was developed in an extended collaboration with Claude (Fable 5, Anthropic), an AI agent, using the Claude Code interface from July 6 to July 13, 2026. The starting point for this collaboration was a pre-existing manuscript draft written completely independently of AI, along with two sets of presentation slides introducing the ideas for the basic framework. Working under my direction, the agent read and synthesized background literature that I provided, served as a persistent and constructively critical interlocutor as the central distinctions of the framework and analyses in this paper took shape, and implemented the simulation studies and figures for me in R. The agent on occasion drafted new prose under my orchestration that I subsequently rewrote in my own voice, and I audited the manuscript's quantities and code used to produce them at each step of the process. The agent also generated adversarial peer reviews in the persona of a skeptical journal referee, and two further blinded reviews were generated with ChatGPT (OpenAI); several substantive improvements in the submitted manuscript, including the treatment of sampling uncertainty and the distinction between a continuous resolution index and a count of reference locations, originated as catches by these simulated reviewers. The idea for demonstration 2 and its implementation came directly out of my exchanges with Claude.
+>
+> The manuscript was subsequently revised in response to peer review in a second collaboration with Claude (Fable 5.2, Anthropic), again using the Claude Code interface, from November 19 to November 23, 2026. I gave the agent the decision letter, the reviews, and my notes on how I intended to respond. Working under my direction, the agent proposed a plan for the revision, took a constructively critical view of my intended responses, and drafted revised and new passages as tracked changes, which I accepted, rewrote, or rejected. It also drafted the response to the reviewers and the cover letter, which I then revised. The agent wrote and ran the R code for the analyses added in revision: the observed inversion shares, the tests of the normality and equal-variance assumptions, the bootstrap intervals for the observed shares, and the worked examples of person-score interpretation. One key change of substance originated with the agent. In working with me to address a comment from the editor about the definition of an operating range, it found that the range as defined in the submitted manuscript kept the index of distinguishable reference locations above 2 even when a progression explained none of the variance in item difficulty. After pressing the agent on this issue, the agent proposed a better approach for defining the operating range which I adopted, and this helped me to clarify the relationship between item difficulty modeling and distinguishable reference location. This also lowered the estimate for the distinguishable locations on the fractions scale from 2.8 to 2.2. Finally, an independent agent proofread the manuscript, supplement, and letters, and re-ran the analysis scripts to confirm the reported numbers. I reviewed all changes before the revised manuscript files were submitted. All conceptual commitments, analytic decisions, and conclusions are my own, as is responsibility for any errors that remain. The full transcripts of my interactions with Claude in both periods have been saved and are available upon request.
+
+:::
+
+:::
+
+## Resources for Journal Editors
+
+It can often feel a bit like the Wild West when it comes to getting guidelines on how to describe AI use prior to and during the process of submitting a manuscript for publication. In many cases, journals default to publisher guidelines, and these are often not very helpful. For example, as of 11/30/26 the [author guideline page](https://onlinelibrary.wiley.com/page/journal/17453984/homepage/forauthors.html) for the *Journal of Educational Measurement* has a section called "Artificial Intelligence Generated Content" which states:
+
+> For the latest guidance on Artificial Intelligence Generated Content (AIGC) tools --- such as ChatGPT and others based on large language models (LLMs) --- please find more details on [**Wiley's AI guidelines for researchers**](https://www.wiley.com/en-gb/publish/article/ai-guidelines/) and Wiley's AI policy in full in the [**Best Practices Guidelines on Research Integrity and Publishing Ethics**](https://authorservices.wiley.com/ethics-guidelines/index.html?1#22).
+
+Now, to be fair, Wiley's AI guidelines are quite comprehensive and have some overlap with the framework I have proposed above. But they are somewhat overwhelming, necessarily general, and leave a great deal of room for disparate interpretations. Tailoring this to the content and context of a specific journal is something every journal's editor and editorial board can and should take up. Authors are just now trying to figure out how to write good descriptions of AI use. They need some scaffolding. Here are two prototypes I created using Claude (Opus 5.5) specific to the example of the *Journal of Educational Measurement*.
+
+```{=html}
+<div class="dai-cards">
+  <a class="dai-card" href="JEM_AI_policy_author_page.html" target="_blank" rel="noopener">
+    <span class="dai-card-icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></span>
+    <span>
+      <span class="dai-card-title">A single page with author guidelines</span>
+      <span class="dai-card-meta">JEM_AI_policy_author_page.html</span>
+    </span>
+  </a>
+  <a class="dai-card" href="JEM_AI_submission_form.html" target="_blank" rel="noopener">
+    <span class="dai-card-icon" aria-hidden="true"><i class="bi bi-ui-checks"></i></span>
+    <span>
+      <span class="dai-card-title">A tool for building a comprehensive description of AI use when submitting the manuscript</span>
+      <span class="dai-card-meta">JEM_AI_submission_form.html</span>
+    </span>
+  </a>
+</div>
+```
+
+Both prototypes were built in early November, so they use the term "AI Use Disclosure" and not "description." They also package the five elements differently: the statement that goes into the manuscript covers the tool, what it did, the sections affected, and how the output was verified, while evidence and responsibility are handled through a record-keeping rule and an attestation at submission.
+
+## Resources for Instructors and Students
+
+While teaching a graduate seminar this semester called [*Using AI in Academic Research*](../../courses/educ-8804-syllabus.qmd), I collaborated with the students in the class to create a template insert for guidelines on Descriptions of AI Use that instructors at the University of Colorado could adapt for use in their courses (or possibly even with their advisees). You can download this here in both docx and pdf format.
+
+```{=html}
+<div class="dai-cards">
+  <a class="dai-card" href="Describing%20AI%20Use%20on%20a%20Written%20Assignment.docx" download>
+    <span class="dai-card-icon" aria-hidden="true"><i class="bi bi-file-earmark-word"></i></span>
+    <span>
+      <span class="dai-card-title">Describing AI Use on a Written Assignment</span>
+      <span class="dai-card-meta">Word document (.docx)</span>
+    </span>
+  </a>
+  <a class="dai-card" href="Describing%20AI%20Use%20on%20a%20Written%20Assignment.pdf" target="_blank" rel="noopener">
+    <span class="dai-card-icon" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></span>
+    <span>
+      <span class="dai-card-title">Describing AI Use on a Written Assignment</span>
+      <span class="dai-card-meta">PDF</span>
+    </span>
+  </a>
+</div>
+```
+
+## Transcripts
+
+If you are using AI in an agentic capacity (e.g., with Claude Code or Codex), then it is very easy to find and save a markdown file with the transcript of your session across conversational turns. In Claude Code, this can be done using the `/export` command or by a natural language request. In Codex, the command would be `/export session.md`.
+
+If you are using AI in a chat interface, retrieving and saving a formal transcript is more complicated.
+
+::: {.callout-warning appearance="simple"}
+Note that if you request a transcript, Claude or ChatGPT will provide you with one, but it is NOT the verbatim log of your conversation. Rather, it will be the AI's summary or paraphrase of your conversation.
+:::
+
+To get the actual transcript, download this file to your computer and follow its instructions.
+
+```{=html}
+<div class="dai-cards">
+  <a class="dai-card" href="Transcript_Exporter_Bookmarklets.html" download>
+    <span class="dai-card-icon" aria-hidden="true"><i class="bi bi-bookmark-star"></i></span>
+    <span>
+      <span class="dai-card-title">Transcript Exporter Bookmarklets</span>
+      <span class="dai-card-meta">Transcript_Exporter_Bookmarklets.html</span>
+    </span>
+  </a>
+</div>
+```
+
+## A Deeper Dive into Existing Practices Related to AI Use Descriptions and Disclosures
+
+The framework I've introduced in this post didn't emerge out of thin air. It was developed after I asked both ChatGPT and Claude to do a focused review on AI Use Disclosures based on the context and instructions I provided in the markdown file `pre-class-investigation.md`. The comprehensive report that Claude produced went through multiple iterations based on my edits and feedback, and I think it is very good. You can see for yourself here:
+
+```{=html}
+<div class="dai-cards">
+  <a class="dai-card" href="AI_use_disclosure_report.html" target="_blank" rel="noopener">
+    <span class="dai-card-icon" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
+    <span>
+      <span class="dai-card-title">AI Use Disclosure in Research</span>
+      <span class="dai-card-meta">AI_use_disclosure_report.html</span>
+    </span>
+  </a>
+</div>
+```
+
+::: {.callout-note collapse="true" icon=false}
+## pre-class-investigation.md
+
+```{=html}
+<pre class="dai-file"># Purpose
+
+To help me research, categorize and conceptualize the different approaches that have been proposed in the context of so-called "AI Use Disclosures". There are two specific cases of interest here: (1) AI Use Disclosures in the context of academic research being publicly dissemination (either as a report or as a something submitted for publication in a peer-reviewed journal) and (2) AI Use Disclosures in the context of college and university students submitting their written results for a research project as part of a class or for their dissertations.
+
+# Background
+
+I have included some examples of AI Use Disclosure frameworks in the documents in the readings folder (not including "peerless" which is about the use of AI for peer review. These templates (GAIDET, GUIDE-LLM and CRediT-AIR) are meant to be illustrative. not definitive. Also see how I wrote about my own AI Use Disclosure in my blog post: https://derekcbriggs.github.io/posts/2026-08-19_Agentic%20AI/
+
+# Instructions
+
+1. I'd like you to propose a plan for searching the internet to collect more relevant information on this topic. Get my approval before you proceed.
+
+2. After you have collected more information, I'd like you to draft a preliminary report about what you have found.
+
+3. One pragmatic goal of this activity is that I want to give students in this class guidance on how to craft a proper AI Use Disclosure. BUT, I don't think there is one correct way to do it. So I want to uncover sources of debate and argument on this topic, which I expect to evolve rapidly in the coming months.</pre>
+```
+:::
+
+## Back to the Riemann Hypothesis
+
+It's amazing that the Riemann Hypothesis has been solved. To be precise, what Alpöge released is a proof written in Lean that a computer has checked and that independent mathematicians have compiled for themselves; in his remark he says he has yet to "write it properly." The challenge for professional mathematicians like James Maynard is to understand the solution well enough that they can explain and teach it to others at different levels of depth. In the meantime, there's something others like me would really like to know---just how did Levent Alpöge work with Claude to produce this miracle?
+
+His four-page remark was not written as a description of AI use, but it gives a partial answer. Here is how I read it against the five elements of the framework above.
+
+::: {.dai-framework .dai-scorecard}
+
+| Element | What Alpöge's remark tells us |
+|---|---|
+| **AI Tools** | "Claude," with no model version or interface. The timeline runs from October 6 to November 16, 2026. Nothing about the files or context that Claude was given. |
+| **Quantity** | Alpöge says he "guided us to the right situation" and that Claude then "far outpaced" him. He describes one idea that came from Claude and says there were tens of others. |
+| **Quality** | The check is the formalization in Lean. Alpöge says he is presenting "a complete argument before having mastered a massive neighbourhood around its mathematics." |
+| **Evidence** | The Lean library is public. There are no prompts or transcripts, although the timeline is one that "Claude provided after a thorough search." |
+| **Responsibility** | No explicit statement about the accuracy of the proof. Alpöge does say he is "unilaterally responsible" for the decision not to wait longer before announcing it. |
+
+:::
+
+What is missing is the part I would most like to read: the iteration and interaction between human and AI. On this, Alpöge writes
+
+```{=html}
+<blockquote class="dai-pullquote">
+  <p>Claude and I have had a great time together with such breadth in recent months, but this time Claude far outpaced me near the finish line. No, Claude flew, and danced, and sparkled near that finish line.</p>
+  <cite>Levent Alpöge, <a href="https://alpo.ge/remark.pdf">remark.pdf</a></cite>
+</blockquote>
+```
+
+Do tell! ☺
+
+## Description of AI Use in this Blog Post
+
+::: {.dai-statement}
+I wrote the full draft of this post myself. I then used Claude (Fable 5.2, Anthropic) through Claude Code on December 1, 2026, and gave it my draft, the images, Alpöge's remark, the linked report, the course guide and the transcript exporter page. With my approval, it copied the two JEM prototypes from my course folder. Claude checked the facts and links, corrected errors in my wording, converted the draft to a web page, and designed the layout, including the short labels in the cards, tabs and captions. At my request, Claude also drafted three passages: the sentence on the current status of the proof, the comparison of Alpöge's remark with the five elements, and the note on the wording of the JEM prototypes. Outside the post itself, it replaced the framework table in the linked report with the one in this post, updated that report's own description of AI use, removed course-specific text from the transcript exporter page, and created the PDF of the course guide. I reviewed every change to my wording and decided which suggestions to accept. The session transcript has been saved and is available upon request. I take responsibility for all content.
+:::

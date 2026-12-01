@@ -4,6 +4,7 @@ project:
   render:
     - "!posts/2026-02-20-26_AI Literacy Pt 2/*.Rmd"
     - "**/*.qmd"
+    - "!posts/2026-12-01-Descriptions of AI Use/AI_use_disclosure_report.qmd"
 
 website:
   title: "Derek C. Briggs"

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEM Submission: AI use (prototype)</title>
+<style>
+:root{--ink:#1d2433;--muted:#5a6375;--rule:#d9dde5;--accent:#1f4e79;--accent-soft:#e8f0f8;--warn:#9a5b00;--warn-soft:#fff4e0;--err:#a1262b;--ok:#2e6b34;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#eef0f4;font-size:15px;line-height:1.5}
+.top{background:var(--accent);color:#fff;padding:12px 16px}
+.top .inner{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.top b{font-family:Georgia,serif;font-size:18px}
+.banner{max-width:920px;margin:12px auto 0;padding:10px 16px;background:var(--warn-soft);border-left:4px solid var(--warn);font-size:13.5px}
+.steps{max-width:920px;margin:12px auto;display:flex;flex-wrap:wrap;gap:4px;padding:0 16px;list-style:none}
+.steps li{flex:1 1 110px;background:#fff;border:1px solid var(--rule);padding:6px 8px;font-size:12.5px;color:var(--muted)}
+.steps li.done{color:var(--ok)}
+.steps li.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:bold}
+main{max-width:920px;margin:0 auto 40px;padding:0 16px}
+section{background:#fff;border:1px solid var(--rule);padding:16px 20px;margin-bottom:14px}
+h1{font-size:22px;margin:4px 0 8px}
+h2{font-size:17px;margin:0 0 10px;color:var(--accent)}
+h3{font-size:15px;margin:16px 0 6px}
+.help{color:var(--muted);font-size:13.5px;margin:4px 0 10px}
+.q{font-weight:bold;margin:6px 0}
+label{display:block;margin:5px 0;cursor:pointer}
+label.inline{display:inline-block;margin-right:16px}
+.group{border-left:3px solid var(--accent-soft);padding-left:12px;margin:8px 0 12px}
+.sub{margin-left:26px}
+input[type=text],textarea,select{width:100%;padding:7px 8px;border:1px solid #b8bfcc;font:inherit;border-radius:3px}
+textarea{min-height:56px;resize:vertical}
+.field{margin:8px 0}
+.field span{display:block;font-size:13.5px;font-weight:bold;margin-bottom:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.warnbox{background:var(--warn-soft);border:1px solid #f0d7a8;padding:8px 10px;font-size:13.5px;margin:6px 0 6px 26px}
+.hidden{display:none}
+.preview{background:#f8f9fb;border:1px solid var(--rule);padding:10px 12px;margin:6px 0 4px}
+.preview textarea{min-height:110px;background:#fff;font-family:Georgia,serif;font-size:14.5px}
+.vis{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:8px}
+th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+th{background:var(--accent-soft)}
+.btns{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+button{font:inherit;padding:9px 18px;border-radius:3px;border:1px solid var(--accent);cursor:pointer}
+button.primary{background:var(--accent);color:#fff}
+button.secondary{background:#fff;color:var(--accent)}
+button.small{padding:4px 10px;font-size:13px}
+#errors{border:1px solid var(--err);background:#fdf0f0;color:var(--err);padding:10px 14px;margin-bottom:14px}
+#errors ul{margin:6px 0 0 18px;padding:0}
+#done{border:1px solid var(--ok);background:#eef7ef;color:var(--ok);padding:10px 14px;margin-bottom:14px}
+.req{color:var(--err)}
+</style>
+</head>
+<body>
+<div class="top"><div class="inner"><b>Journal of Educational Measurement</b><span>Manuscript submission · Corresponding author: A. Author</span></div></div>
+<div class="banner"><b>Prototype, not an official form.</b> Built November 2026, to show how an AI Use Disclosure policy could work at submission. Not endorsed by NCME, Wiley or the JEM editors. Nothing you enter leaves this page.</div>
+
+<ol class="steps">
+<li class="done">1 Type and title ✓</li><li class="done">2 Authors ✓</li><li class="done">3 Files ✓</li><li class="done">4 Details ✓</li><li class="on">5 AI use</li><li>6 Review</li><li>7 Submit</li>
+</ol>
+
+<main>
+<h1>Step 5: AI use</h1>
+<p class="help">Answer for all authors. This takes under a minute if no AI tool was used. See the author guidelines, <a href="JEM_AI_policy_author_page.html" target="_blank">Use of AI tools in your manuscript</a>. Fields marked <span class="req">*</span> are required.</p>
+
+<div id="errors" class="hidden" role="alert"></div>
+<div id="done" class="hidden" role="status"></div>
+
+<section>
+<h2>A. Screening question</h2>
+<p class="q">A1. Did any author use AI tools for anything beyond spelling, grammar and formatting while doing this research or preparing this manuscript? <span class="req">*</span></p>
+<p class="help">Spelling and grammar checks, word-choice suggestions, reference managers and help searching the literature do not count. If you are unsure, answer Yes.</p>
+<label class="inline"><input type="radio" name="a1" value="no"> No</label>
+<label class="inline"><input type="radio" name="a1" value="yes"> Yes</label>
+<div id="a2box" class="hidden group">
+<label><input type="checkbox" id="a2"> A2. I confirm, on behalf of all authors, that no AI tool was used beyond spelling, grammar, formatting and literature search. <span class="req">*</span></label>
+</div>
+</section>
+
+<section id="partB" class="hidden">
+<h2>B. What the AI did</h2>
+<p class="q">B1. Tick every kind of use that applies. <span class="req">*</span></p>
+
+<h3>Writing <span class="vis">(goes in the Acknowledgments)</span></h3>
+<label><input type="checkbox" class="b1 w" value="translation of text the authors wrote"> Translated text the authors wrote</label>
+<label><input type="checkbox" class="b1 w" value="substantial editing of the authors' own writing"> Substantially edited the authors' own writing</label>
+<label><input type="checkbox" class="b1 w" id="drafted" value="drafting text"> Drafted text</label>
+<div id="b2box" class="sub hidden">
+<p class="q">B2. Which sections? <span class="req">*</span></p>
+<label class="inline"><input type="checkbox" class="b2" value="Abstract"> Abstract</label>
+<label class="inline"><input type="checkbox" class="b2" value="Introduction"> Introduction</label>
+<label class="inline"><input type="checkbox" class="b2" value="Literature review"> Literature review</label>
+<label class="inline"><input type="checkbox" class="b2" value="Methods"> Methods</label>
+<label class="inline"><input type="checkbox" class="b2" value="Results"> Results</label>
+<label class="inline"><input type="checkbox" class="b2" value="Discussion"> Discussion</label>
+<label class="inline"><input type="checkbox" class="b2" value="other sections"> Other</label>
+</div>
+
+<h3>Research <span class="vis">(described in Methods)</span></h3>
+<label><input type="checkbox" class="b1 r" value="writing or debugging analysis code"> Wrote or debugged analysis code in a way that changes what it computes</label>
+<label><input type="checkbox" class="b1 r" value="suggesting ideas for the design or analysis"> Suggested ideas for the design or analysis that the authors adopted</label>
+<label><input type="checkbox" class="b1 r" id="meas" value="measurement work"> Formed part of the measurement work</label>
+<div id="b3box" class="sub hidden">
+<p class="q">B3. Which? <span class="req">*</span></p>
+<label><input type="checkbox" class="b3" value="generating items or distractors"> Generated items or distractors</label>
+<label><input type="checkbox" class="b3" value="scoring constructed responses"> Scored constructed responses</label>
+<label><input type="checkbox" class="b3" value="simulating respondents or data"> Simulated respondents or data</label>
+<label><input type="checkbox" class="b3" value="coding open-ended data"> Coded open-ended data</label>
+<label><input type="checkbox" class="b3" value="estimation, equating or linking"> Performed estimation, equating or linking</label>
+</div>
+<label><input type="checkbox" class="b1 r" value="agentic work (running analyses or editing files across sessions)"> Worked as an agent (ran analyses, edited files or carried tasks across sessions)</label>
+
+<h3>Figures</h3>
+<label><input type="checkbox" class="b1" id="fig" value="illustrative figure"> Produced an illustrative figure or diagram</label>
+<div id="figwarn" class="warnbox hidden">You need the editor's agreement before submission, and the tool must be named in the figure caption. AI-generated figures that <b>display data</b> are not allowed.</div>
+
+<div id="b4" class="hidden">
+<h3>B4. Writing use details</h3>
+<div class="grid2">
+<div class="field"><span>Tool and version <span class="req">*</span></span><input type="text" id="w_tool" placeholder="e.g., ChatGPT (GPT-6, OpenAI)"></div>
+<div class="field"><span>Dates of use <span class="req">*</span></span><input type="text" id="w_dates" placeholder="e.g., March 3–10, 2027"></div>
+</div>
+<div class="field"><span>What it did, in a sentence <span class="req">*</span></span><input type="text" id="w_what" placeholder="e.g., translated early drafts of Sections 1 and 2 from Spanish"></div>
+<div class="field"><span>How the authors verified the output <span class="req">*</span></span><input type="text" id="w_verify" placeholder="e.g., rewrote all translated text and checked each technical term against the original"></div>
+</div>
+
+<div id="b5" class="hidden">
+<h3>B5. Research use details</h3>
+<div class="grid2">
+<div class="field"><span>Tool and version <span class="req">*</span></span><input type="text" id="r_tool" placeholder="e.g., Claude (Opus 5.5, Anthropic)"></div>
+<div class="field"><span>Dates of use <span class="req">*</span></span><input type="text" id="r_dates" placeholder="e.g., April 2, 2027"></div>
+</div>
+<div class="field"><span>What it did, in a sentence <span class="req">*</span></span><input type="text" id="r_what" placeholder="e.g., drafted code for the bootstrap standard errors"></div>
+<div class="field"><span>How the authors verified the output <span class="req">*</span></span><input type="text" id="r_verify" placeholder="e.g., reproduced the analytic standard errors on simulated data (maximum absolute difference .002)"></div>
+<div class="field"><span>Section of the manuscript where this is described <span class="req">*</span></span><input type="text" id="r_sec" placeholder="e.g., 4.2"></div>
+</div>
+
+<div id="b6" class="hidden">
+<h3>B6. Measurement-work checklist</h3>
+<p class="help">Tick each item, or explain below why it does not apply.</p>
+<label><input type="checkbox" class="b6"> The Methods section reports how the model was accessed, its version and date, and any settings changed.</label>
+<label><input type="checkbox" class="b6"> The exact prompts or instructions are in the online supplement.</label>
+<div class="sub field"><span>Upload prompts file</span><input type="file" id="promptfile" aria-label="Upload prompts file"></div>
+<label><input type="checkbox" class="b6"> The Methods section reports how the AI's results were validated against human judgment or known values, with statistics.</label>
+<label><input type="checkbox" class="b6"> Prompts, outputs and code are deposited, or the manuscript explains why they cannot be.</label>
+<div class="field"><span>Explanation for any box left unticked</span><textarea id="b6explain"></textarea></div>
+</div>
+</section>
+
+<section>
+<h2>C. Secure and confidential data</h2>
+<p class="q">C1. Did any author enter secure test items, or data that could identify an examinee, into an AI tool? <span class="req">*</span></p>
+<label class="inline"><input type="radio" name="c1" value="no"> No</label>
+<label class="inline"><input type="radio" name="c1" value="yes"> Yes</label>
+<div id="c2box" class="hidden group">
+<p class="q">C2. How were the data protected? <span class="req">*</span></p>
+<label><input type="radio" name="c2" value="a local model with no outside transmission"> Local model with no outside transmission</label>
+<label><input type="radio" name="c2" value="a tool covered by an institutional agreement that excludes retention and training"> Institutional agreement that excludes retention and training</label>
+<label><input type="radio" name="c2" value="other"> Other</label>
+<div class="field hidden" id="c2otherbox"><span>Describe <span class="req">*</span></span><input type="text" id="c2other"></div>
+<div class="field"><span>C3. Where in the manuscript is this described? <span class="req">*</span></span><input type="text" id="c3" placeholder="e.g., Section 3.1"></div>
+</div>
+</section>
+
+<section>
+<h2>D. Attestations</h2>
+<label><input type="checkbox" id="d1"> D1. The authors take responsibility for all content, including any part produced with an AI tool. No AI tool is listed as an author. <span class="req">*</span></label>
+<label><input type="checkbox" id="d2"> D2. An author has checked that every reference exists and supports the statement it is cited for. <span class="req">*</span></label>
+<label id="d3label" class="hidden"><input type="checkbox" id="d3"> D3. The authors will keep their prompts, outputs and any agent session logs until three years after publication, and will provide them if the editor asks. <span class="req">*</span></label>
+</section>
+
+<section id="partE" class="hidden">
+<h2>E. Your AI Use Disclosure</h2>
+<p class="help">Drafted from your answers above. Edit the text, then paste each statement into your manuscript.</p>
+<div id="ackwrap" class="preview hidden">
+<p class="q">Acknowledgments statement</p>
+<textarea id="ackText" aria-label="Acknowledgments statement"></textarea>
+<button type="button" class="secondary small" data-copy="ackText">Copy</button> <span class="vis">Seen by the editor now; by reviewers after the decision; published with the article.</span>
+</div>
+<div id="methwrap" class="preview hidden">
+<p class="q">Methods statement</p>
+<textarea id="methText" aria-label="Methods statement"></textarea>
+<button type="button" class="secondary small" data-copy="methText">Copy</button> <span class="vis">Seen by the editor and reviewers; published with the article.</span>
+</div>
+<p id="noStmt" class="help hidden">Tick a kind of use in Part B to draft your statement.</p>
+<label><input type="checkbox" id="e1"> I have added these statements to my manuscript. <span class="req">*</span></label>
+<table>
+<tr><th>What</th><th>Editor</th><th>Reviewers</th><th>Published article</th></tr>
+<tr><td>Methods statement</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Acknowledgments statement</td><td>Yes</td><td>After the decision</td><td>Yes</td></tr>
+<tr><td>Your answers on this page</td><td>Yes</td><td>No</td><td>No (aggregate reports only)</td></tr>
+</table>
+</section>
+
+<div class="btns">
+<button type="button" class="secondary" onclick="alert('Prototype: this would return to Step 4.')">Back</button>
+<button type="button" class="primary" id="saveBtn">Save and continue</button>
+</div>
+</main>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const show=(el,on)=>el.classList.toggle('hidden',!on);
+const val=id=>($('#'+id).value||'').trim().replace(/\.+$/,'');
+const radio=n=>{const r=$(`input[name="${n}"]:checked`);return r?r.value:null};
+const list=a=>a.length<=1?a.join(''):a.length===2?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];
+const lc=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
+let ackEdited=false, methEdited=false;
+
+function update(){
+  const yes=radio('a1')==='yes', no=radio('a1')==='no';
+  show($('#a2box'),no); show($('#partB'),yes); show($('#partE'),yes); show($('#d3label'),yes);
+  show($('#b2box'),$('#drafted').checked); show($('#b3box'),$('#meas').checked);
+  show($('#figwarn'),$('#fig').checked);
+  const w=$$('.b1.w:checked'), r=$$('.b1.r:checked');
+  show($('#b4'),yes&&w.length>0); show($('#b5'),yes&&r.length>0); show($('#b6'),yes&&$('#meas').checked);
+  const c1y=radio('c1')==='yes'; show($('#c2box'),c1y); show($('#c2otherbox'),c1y&&radio('c2')==='other');
+
+  // Acknowledgments draft
+  let ack='';
+  if(w.length){
+    const tasks=w.map(x=>{ if(x.id==='drafted'){const s=$$('.b2:checked').map(b=>b.value);return s.length?`drafting text (${list(s)})`:'drafting text';} return x.value;});
+    ack=`The authors used ${val('w_tool')||'[tool and version]'} on ${val('w_dates')||'[dates]'} for ${list(tasks)}.`;
+    ack+=` Specifically, it ${lc(val('w_what'))||'[what it did]'}.`;
+    ack+=` To verify the output, the authors ${lc(val('w_verify'))||'[how verified]'}.`;
+  }
+  // Methods draft
+  let meth='';
+  if(r.length){
+    const tasks=r.map(x=>{ if(x.id==='meas'){const s=$$('.b3:checked').map(b=>b.value);return s.length?list(s):'measurement work';} return x.value;});
+    meth=`${val('r_tool')||'[tool and version]'} was used on ${val('r_dates')||'[dates]'} for ${list(tasks)}.`;
+    meth+=` Specifically, it ${lc(val('r_what'))||'[what it did]'}.`;
+    meth+=` To verify the output, the authors ${lc(val('r_verify'))||'[how verified]'}.`;
+    if($('#meas').checked) meth+=` Model access, settings and validation are reported in Section ${val('r_sec')||'[section]'}, and the prompts are in the online supplement.`;
+  }
+  if(c1y){
+    const how=radio('c2')==='other'?(val('c2other')||'[method]'):(radio('c2')||'[method]');
+    const s=` Secure or identifiable data were entered into an AI tool only through ${how} (see Section ${val('c3')||'[section]'}).`;
+    if(meth) meth+=s; else if(yes) meth=s.trim();
+  }
+  if(!ackEdited) $('#ackText').value=ack;
+  if(!methEdited) $('#methText').value=meth;
+  show($('#ackwrap'),!!ack||ackEdited); show($('#methwrap'),!!meth||methEdited);
+  show($('#noStmt'),yes&&!ack&&!meth);
+}
+
+function validate(){
+  const e=[], yes=radio('a1')==='yes';
+  if(!radio('a1')) e.push('A1: answer the screening question.');
+  if(radio('a1')==='no'&&!$('#a2').checked) e.push('A2: confirm that no AI tool was used.');
+  if(yes){
+    if(!$$('.b1:checked').length) e.push('B1: tick at least one kind of use.');
+    if($('#drafted').checked&&!$$('.b2:checked').length) e.push('B2: tick the sections the AI drafted.');
+    if($('#meas').checked&&!$$('.b3:checked').length) e.push('B3: tick the kind of measurement work.');
+    if($$('.b1.w:checked').length) [['w_tool','tool'],['w_dates','dates'],['w_what','what it did'],['w_verify','how you verified it']].forEach(([id,n])=>{if(!val(id)) e.push(`B4: give ${n}.`);});
+    if($$('.b1.r:checked').length) [['r_tool','tool'],['r_dates','dates'],['r_what','what it did'],['r_verify','how you verified it'],['r_sec','the section']].forEach(([id,n])=>{if(!val(id)) e.push(`B5: give ${n}.`);});
+    if($('#meas').checked&&$$('.b6:not(:checked)').length&&!val('b6explain')) e.push('B6: tick each item or explain why it does not apply.');
+  }
+  if(!radio('c1')) e.push('C1: answer the question on secure and confidential data.');
+  if(radio('c1')==='yes'){ if(!radio('c2')) e.push('C2: say how the data were protected.'); if(radio('c2')==='other'&&!val('c2other')) e.push('C2: describe the protection.'); if(!val('c3')) e.push('C3: give the section.'); }
+  if(!$('#d1').checked) e.push('D1: confirm responsibility for all content.');
+  if(!$('#d2').checked) e.push('D2: confirm that every reference was checked.');
+  if(yes&&!$('#d3').checked) e.push('D3: agree to keep your records.');
+  if(yes&&!$('#e1').checked) e.push('E: confirm that the statements are in your manuscript.');
+  return e;
+}
+
+document.addEventListener('input',ev=>{ if(ev.target.id==='ackText') ackEdited=true; else if(ev.target.id==='methText') methEdited=true; else update(); });
+document.addEventListener('change',ev=>{ if(ev.target.id!=='ackText'&&ev.target.id!=='methText') update(); });
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=$('#'+b.dataset.copy);t.select();try{navigator.clipboard.writeText(t.value);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500);}catch(_){document.execCommand('copy');}}));
+$('#saveBtn').addEventListener('click',()=>{
+  const e=validate(), box=$('#errors'), ok=$('#done');
+  if(e.length){ box.innerHTML='<b>Please complete these items before continuing:</b><ul>'+e.map(x=>`<li>${x}</li>`).join('')+'</ul>'; show(box,true); show(ok,false); box.scrollIntoView({behavior:'smooth'}); }
+  else { show(box,false); ok.innerHTML='<b>Step 5 complete.</b> In the real system you would now go to Step 6 (Review). Nothing was sent anywhere.'; show(ok,true); ok.scrollIntoView({behavior:'smooth'}); }
+});
+update();
+})();
+</script>
+</body>
+</html>

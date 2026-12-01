@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcript Exporter Bookmarklets</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; color: #26241D; background: #FBFAF6; margin: 0; line-height: 1.55; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-family: Georgia, serif; font-size: 1.9rem; margin: 0 0 0.3rem; }
+  .sub { color: #5C594E; margin: 0 0 1.6rem; }
+  h2 { font-family: Georgia, serif; font-size: 1.25rem; border-bottom: 1px solid #E3DFD2; padding-bottom: 0.3rem; margin-top: 2.2rem; }
+  .bm { display: inline-block; background: #9A7E3F; color: #fff; font-weight: 700; padding: 0.55rem 1.1rem; border-radius: 6px; text-decoration: none; margin: 0.4rem 0.6rem 0.4rem 0; cursor: grab; }
+  .bm:focus-visible { outline: 3px solid #26241D; outline-offset: 2px; }
+  .note { background: #F4F2EA; border: 1px solid #E3DFD2; border-radius: 6px; padding: 0.8rem 1rem; margin: 1rem 0; }
+  .warn { background: #F3E9E4; border: 1px solid #d9c2b6; color: #7A4A35; border-radius: 6px; padding: 0.8rem 1rem; margin: 1rem 0; }
+  ol li, ul li { margin-bottom: 0.4rem; }
+  details { margin: 1rem 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  pre { background: #F4F2EA; border: 1px solid #E3DFD2; border-radius: 6px; padding: 0.9rem; overflow-x: auto; font-size: 0.78rem; line-height: 1.45; }
+  code { font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Transcript Exporter Bookmarklets</h1>
+  <p class="sub">One-click verbatim transcripts from claude.ai and chatgpt.com</p>
+
+  <p>Neither claude.ai nor chatgpt.com offers a per-conversation export, chat windows don't print, and a model asked to "save the transcript" produces a paraphrase, not a record. These two bookmarklets fix that: open a conversation, click the bookmarklet, and a complete markdown transcript downloads — every turn verbatim, with title, model, timestamps, and attachment names in the header.</p>
+
+  <div class="note"><strong>How they work (and why they're safe to use):</strong> each bookmarklet asks the site's own application interface — the same one the page itself uses to display your conversation — for the full conversation record, formats it as markdown, and saves it as a file. Everything runs inside your own logged-in browser tab. Nothing is sent anywhere; no third-party extension reads your chats. The complete source code is below — read it, it's short.</p></div>
+
+  <h2>Install (once, ~10 seconds)</h2>
+  <ol>
+    <li>Show your bookmarks bar if hidden (Chrome: View → Always Show Bookmarks Bar, or ⌘⇧B).</li>
+    <li>Drag each button below up onto the bookmarks bar:</li>
+  </ol>
+  <p>
+    <a class="bm" id="bm-claude" href="#">⬇ Claude Transcript</a>
+    <a class="bm" id="bm-chatgpt" href="#">⬇ ChatGPT Transcript</a>
+  </p>
+
+  <h2>Use</h2>
+  <ol>
+    <li>Open the conversation at claude.ai or chatgpt.com.</li>
+    <li>Click the matching bookmarklet in your bookmarks bar.</li>
+    <li>A <code>.md</code> file downloads (find it in your Downloads folder). Open it in any text editor.</li>
+  </ol>
+
+  <h2>What the export does and doesn't capture</h2>
+  <ul>
+    <li><strong>Captured:</strong> every user and assistant turn on the conversation's current thread, verbatim; conversation title; model; timestamps; attachment filenames (Claude); tool-use markers.</li>
+    <li><strong>Not captured:</strong> the contents of attached files (archive those separately); extended-thinking scratchpads; and — important — <strong>abandoned branches</strong>. If you regenerated a response or edited-and-resent a prompt, only the version you kept is exported, exactly as only that version is visible on screen. Mention any regenerations when you describe your AI use.</li>
+    <li>Your memory and custom-instruction settings are invisible to any transcript — record them yourself.</li>
+  </ul>
+
+  <div class="warn"><strong>Honesty about fragility:</strong> these depend on interfaces the two companies can change without notice. If a bookmarklet stops working, fall back to the per-message Copy buttons. Verify your export opened correctly (first prompt at top, last response at bottom) every time — trust, but check the file.</div>
+
+  <details>
+    <summary>Source code — Claude Transcript</summary>
+    <pre id="src-claude"></pre>
+  </details>
+  <details>
+    <summary>Source code — ChatGPT Transcript</summary>
+    <pre id="src-chatgpt"></pre>
+  </details>
+
+<script>
+const CLAUDE_SRC = `(async () => {
+  try {
+    const m = location.pathname.match(/\\/chat\\/([0-9a-f\\-]+)/i);
+    if (!m) { alert('Open a claude.ai conversation first, then click this bookmarklet.'); return; }
+    const orgs = await fetch('/api/organizations').then(r => r.json());
+    let c = null;
+    for (const o of orgs) {
+      const r = await fetch('/api/organizations/' + o.uuid + '/chat_conversations/' + m[1] + '?tree=True&rendering_mode=messages&render_all_tools=true');
+      if (r.ok) { c = await r.json(); break; }
+    }
+    if (!c) { alert('Could not fetch this conversation.'); return; }
+    const fb = b => b.type === 'text' ? b.text : (b.type === 'thinking' ? '' : '*[' + b.type + (b.name ? ': ' + b.name : '') + ']*');
+    const L = [];
+    L.push('# ' + (c.name || 'Claude conversation'));
+    L.push('- Source: ' + location.href);
+    L.push('- Model: ' + (c.model || 'n/a') + ' | Thinking mode: ' + (c.effective_thinking_mode || 'n/a'));
+    L.push('- Created: ' + c.created_at + ' | Updated: ' + c.updated_at);
+    L.push('- Messages: ' + c.chat_messages.length + ' | Exported: ' + new Date().toISOString());
+    L.push('');
+    L.push('---');
+    L.push('');
+    for (const g of c.chat_messages) {
+      L.push('## ' + (g.sender === 'human' ? 'HUMAN' : 'CLAUDE') + ' - ' + g.created_at);
+      const atts = [].concat(g.attachments || [], g.files || []).map(a => a.file_name || a.name).filter(Boolean);
+      if (atts.length) L.push('*[attachments: ' + atts.join(', ') + ']*');
+      L.push((g.content || []).map(fb).filter(t => t && t.trim()).join('\\n\\n') || '*[no text content]*');
+      L.push('');
+    }
+    const blob = new Blob([L.join('\\n')], { type: 'text/markdown' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'claude-transcript-' + (c.name || 'chat').replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 40) + '-' + new Date().toISOString().slice(0, 10) + '.md';
+    a.click();
+  } catch (e) { alert('Export failed: ' + e.message); }
+})();`;
+
+const CHATGPT_SRC = `(async () => {
+  try {
+    const m = location.pathname.match(/\\/c\\/([0-9a-f\\-]+)/i);
+    if (!m) { alert('Open a chatgpt.com conversation first, then click this bookmarklet.'); return; }
+    const s = await fetch('/api/auth/session').then(r => r.json());
+    if (!s || !s.accessToken) { alert('No session found - are you signed in?'); return; }
+    const c = await fetch('/backend-api/conversation/' + m[1], { headers: { Authorization: 'Bearer ' + s.accessToken } })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    const turns = [];
+    let n = c.current_node;
+    while (n && c.mapping[n]) {
+      const g = c.mapping[n].message;
+      if (g && g.author && (g.author.role === 'user' || g.author.role === 'assistant') && g.content && g.content.parts && String(g.content.parts.join('')).trim()) {
+        turns.push({
+          role: g.author.role === 'user' ? 'HUMAN' : 'CHATGPT',
+          t: g.content.parts.filter(p => typeof p === 'string').join('\\n'),
+          ts: g.create_time ? new Date(g.create_time * 1000).toISOString() : '',
+          model: (g.metadata || {}).model_slug || ''
+        });
+      }
+      n = c.mapping[n].parent;
+    }
+    turns.reverse();
+    const L = [];
+    L.push('# ' + (c.title || 'ChatGPT conversation'));
+    L.push('- Source: ' + location.href);
+    L.push('- Model: ' + (turns.map(x => x.model).filter(Boolean)[0] || 'n/a'));
+    L.push('- Messages: ' + turns.length + ' | Exported: ' + new Date().toISOString());
+    L.push('');
+    L.push('---');
+    L.push('');
+    for (const x of turns) { L.push('## ' + x.role + (x.ts ? ' - ' + x.ts : '')); L.push(x.t); L.push(''); }
+    const blob = new Blob([L.join('\\n')], { type: 'text/markdown' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'chatgpt-transcript-' + (c.title || 'chat').replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 40) + '-' + new Date().toISOString().slice(0, 10) + '.md';
+    a.click();
+  } catch (e) { alert('Export failed: ' + e.message); }
+})();`;
+
+document.getElementById('bm-claude').href = 'javascript:' + encodeURIComponent(CLAUDE_SRC);
+document.getElementById('bm-chatgpt').href = 'javascript:' + encodeURIComponent(CHATGPT_SRC);
+document.getElementById('src-claude').textContent = CLAUDE_SRC;
+document.getElementById('src-chatgpt').textContent = CHATGPT_SRC;
+</script>
+</div>
+</body>
+</html>
