@@ -84,7 +84,11 @@ body.dai-post.quarto-dark {
 .dai-post .dai-trio {
   display: flex; justify-content: center; align-items: flex-start;
   gap: clamp(0.4rem, 2.5vw, 1.6rem);
-  margin: 0.5rem auto 2.25rem;
+  margin: 0.5rem auto 0.9rem;
+}
+.dai-post .dai-credit {
+  text-align: center; font-size: 0.74rem; line-height: 1.4;
+  color: var(--dai-muted); margin: 0 0 2rem;
 }
 .dai-post .dai-face { margin: 0; text-align: center; flex: 0 1 180px; min-width: 0; }
 .dai-post .dai-face img {
@@ -341,6 +345,7 @@ body.dai-post.quarto-dark {
     <figcaption><strong>Bernhard Riemann</strong><span>Posed his hypothesis in 1859</span></figcaption>
   </figure>
 </div>
+<p class="dai-credit">Photo of Levent Alpöge: Marlene Ruf, Oberwolfach Photo Collection, via <a href="https://en.wikipedia.org/wiki/File:Levent_Alp%C3%B6ge_2024_MFO_(4x5_cropped).jpg">Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en">CC BY-SA 2.0 DE</a>)</p>
 ```
 
 On November 20, just as I was preparing to leave town for the week of the University of Colorado's fall break surrounding Thanksgiving, word came out (see [here](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/) and [here](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)) that a mathematician at Anthropic, Levent Alpöge, working with Claude, had established a proof of the Riemann Hypothesis. I stupidly imagined this would be headline news for the next week; instead, it didn't even make the front section of the New York Times---it only appeared in a special section devoted to AI coverage. You don't need to be a professional mathematician to have at least heard of the Riemann Hypothesis. It was posed in 1859 by Bernhard Riemann and suggests that there is a hidden pattern in the distribution of prime numbers. For 167 years it stood as the most famous unsolved problem in mathematics. So, you might think that solving it would produce a bit of fanfare even outside mathematical circles. The fact that it has not is just a reminder that it is hard for people to get excited about something they can't understand or explain.
