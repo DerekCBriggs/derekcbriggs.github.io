@@ -422,3 +422,16 @@ img {
 [data-bs-theme="dark"] .highlights-section h2 {
   color: var(--text-light);
 }
+
+/* ===== Publication entries (Research page; generated from cv/data) ===== */
+.pub-entry {
+  margin-bottom: 0.75rem;
+  padding-left: 1.1rem;
+  text-indent: -1.1rem;
+}
+
+.pub-doi {
+  font-size: 0.85rem;
+  color: #64748b;
+  word-break: break-all;
+}

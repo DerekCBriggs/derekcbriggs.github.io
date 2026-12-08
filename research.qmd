@@ -1,5 +1,10 @@
 ---
 title: "Research"
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: false   # always re-read cv/data/publications.yaml
 ---
 
 ## Research Focus
@@ -61,17 +66,21 @@ I direct the [Center for Assessment Design Research and Evaluation (CADRE)](http
 
 ## Selected Publications
 
-### Book
+```{r featured-pubs}
+#| output: asis
+# Pulls the entries flagged `featured: true` in the CV data, so this list
+# stays in sync with the CV. Formatting is shared via cv/pub-format.R.
+source("cv/pub-format.R")
+pubs <- yaml::read_yaml("cv/data/publications.yaml")$publications
+featured <- Filter(function(p) isTRUE(p$featured), pubs)
+keys <- vapply(featured, function(p) year_sort_key(p$year), numeric(1))
+featured <- featured[order(keys, decreasing = TRUE)]
+html <- vapply(featured, format_pub, character(1))
+html <- gsub("Briggs, D. C.", "<strong>Briggs, D. C.</strong>", html, fixed = TRUE)
+cat(paste(html, collapse = "\n\n"), "\n")
+```
 
-**Briggs, D. C.** (2021). *Historical and Conceptual Foundations of Measurement in the Human Sciences: Credos and Controversies*. Academic Press.
-
-### Selected Articles
-
-**Briggs, D. C.**, Maul, A., & McGrane, J. (2025). [On the nature of measurement](https://ncme.org/wp-content/uploads/2026/01/Educational-Measurement-Fifth-Edition-Chapter-21.pdf). In L. Cook & M. Pitoniak (Eds.) *Educational Measurement*, 5th Edition. Oxford University Press.
-
-**Briggs, D. C.** (2026). Psychometrics. In T. Teo (Ed.) *The Palgrave Encyclopedia of Theoretical and Philosophical Psychology*. Palgrave Macmillan, Cham. [https://doi.org/10.1007/978-3-031-70581-6_115-1](https://doi.org/10.1007/978-3-031-70581-6_115-1)
-
-*A complete list of publications is available on my [Google Scholar profile](https://scholar.google.com/citations?user=YOUR_ID) or in my [CV](files/briggs_cv.pdf).*
+*A complete list of publications is available on my [Google Scholar profile](https://scholar.google.com/citations?user=FsarJmwAAAAJ&hl=en) or in my [CV](cv/cv.qmd).*
 
 ---
 
