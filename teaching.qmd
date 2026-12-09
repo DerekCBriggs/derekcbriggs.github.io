@@ -22,11 +22,6 @@ I teach graduate-level courses in the Research and Evaluation Methodology (REM) 
 | EDUC 8740 | Latent Variable and Structural Equation Modeling | Advanced methods for modeling latent constructs |
 | EDUC 8804 | [Using Artificial Intelligence in Academic Research](courses/educ-8804-syllabus.qmd) | Critical exploration of generative AI as a collaborative partner across the research lifecycle, from idea generation to dissemination (new for Fall 2026) |
 
-### Teaching Resources
-
-- [Understanding Reliability](https://github.com/DerekCBriggs/Measurement-and-Psychometrics/tree/master/Reliability) - An R Markdown guide to reliability theory
-- [Specific Objectivity App](https://github.com/DerekCBriggs/Measurement-and-Psychometrics/tree/master/Specific%20Objectivity) - A Shiny app demonstrating Rasch measurement concepts
-
 ---
 
 ## Working with Me
