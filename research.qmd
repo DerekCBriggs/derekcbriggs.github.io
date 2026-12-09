@@ -71,7 +71,7 @@ I direct the [Center for Assessment Design Research and Evaluation (CADRE)](http
 
 **Briggs, D. C.** (2026). Psychometrics. In T. Teo (Ed.) *The Palgrave Encyclopedia of Theoretical and Philosophical Psychology*. Palgrave Macmillan, Cham. [https://doi.org/10.1007/978-3-031-70581-6_115-1](https://doi.org/10.1007/978-3-031-70581-6_115-1)
 
-*A complete list of publications is available on my [Google Scholar profile](https://scholar.google.com/citations?user=YOUR_ID) or in my [CV](files/briggs_cv.pdf).*
+*A complete list of publications is available on my [Google Scholar profile](https://scholar.google.com/citations?user=YOUR_ID) or in my [CV](/cv/cv.html).*
 
 ---
 
