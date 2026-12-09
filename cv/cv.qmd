@@ -701,7 +701,7 @@ render_presentations("conference", year_min = 2015)
 
 ### Leadership as Associate Dean of Faculty, School of Education (2026--)
 
-- Co-authored the Faculty Fellows report on models for faculty merit review (to be completed spring 2027)
+- Co-authored, with J. Jacka and S. Vanderheiden, *A Report on Annual Faculty Merit Evaluations at CU Boulder* (Faculty Fellows for Equity and Excellence in Academic Practices, May 2026)
 - Led the development and adoption of the School of Education's career merit framework
 - Developed a model for translating annual merit, career merit, equity review, and structural adjustments into faculty salary increases
 
