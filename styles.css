@@ -360,6 +360,37 @@ main.content:has(.hero-strip) > .quarto-title-block {
   text-decoration: none;
 }
 
+/* Whole card is clickable: the title link stretches over the card. */
+.cta-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.cta-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  z-index: 1;
+}
+
+.cta-card h3 a::before {
+  content: "\2192";          /* arrow after the title */
+  float: right;
+  margin-left: 0.5rem;
+  transition: transform 0.25s ease;
+}
+
+.cta-card:hover h3 a {
+  color: var(--accent-secondary);
+}
+
+.cta-card:hover h3 a::before {
+  transform: translateX(4px);
+}
+
+.cta-card .anchorjs-link { display: none; }
+
 .cta-card p {
   color: #64748b;
   font-size: 1rem;
