@@ -3,7 +3,10 @@ title: "AI & Education Blog"
 listing:
   contents: posts
   sort: "date desc"
-  type: default
+  type: grid
+  grid-columns: 2
+  image-height: 200px
+  fields: [image, date, title, description, categories]
   categories: true
   feed: true
   sort-ui: true

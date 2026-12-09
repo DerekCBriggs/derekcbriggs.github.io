@@ -5,9 +5,20 @@ format:
   html:
     toc: false
     page-layout: full
+listing:
+  id: latest-posts
+  contents: posts
+  sort: "date desc"
+  type: grid
+  max-items: 3
+  grid-columns: 3
+  image-height: 190px
+  fields: [image, date, title, description]
+  max-description-length: 140
+  date-format: "MMM D, YYYY"
 ---
 
-::: {.hero-strip}
+::: {.hero-strip .column-screen}
 :::
 
 ::: {.main-intro}
@@ -44,7 +55,7 @@ Currently, I'm exploring the intersection of **artificial intelligence and educa
 
 :::
 
-::: {.highlights-section}
+::: {.highlights-section .column-screen}
 ## Highlights
 
 ::: {.highlights-grid}
@@ -76,7 +87,16 @@ Inducted as a member of the National Academy of Education in 2025.
 :::
 :::
 
-::: {.credentials-section}
+::: {.latest-section .column-page}
+## Latest from the Blog
+
+::: {#latest-posts}
+:::
+
+[All posts &rarr;](blog.qmd){.intro-link}
+:::
+
+::: {.credentials-section .column-screen}
 ::: {.credentials-list}
 
 - **Fellow**, American Educational Research Association
@@ -87,7 +107,7 @@ Inducted as a member of the National Academy of Education in 2025.
 :::
 :::
 
-::: {.cta-section}
+::: {.cta-section .column-page}
 ## Explore More
 
 ::: {.cta-grid}

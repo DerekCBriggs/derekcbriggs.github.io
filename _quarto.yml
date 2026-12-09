@@ -38,8 +38,21 @@ website:
         aria-label: Email
 
   page-footer:
-    center: |
-      &copy; 2026 Derek C. Briggs | University of Colorado Boulder
+    left: |
+      &copy; 2026 Derek C. Briggs &middot; University of Colorado Boulder
+    right:
+      - icon: linkedin
+        href: https://www.linkedin.com/in/derek-briggs-27495a6/
+        aria-label: LinkedIn
+      - icon: github
+        href: https://github.com/DerekCBriggs
+        aria-label: GitHub
+      - icon: envelope
+        href: mailto:derek.briggs@colorado.edu
+        aria-label: Email
+      - icon: rss
+        href: blog.xml
+        aria-label: Blog RSS feed
 
   search: true
 
@@ -47,8 +60,8 @@ format:
   html:
     include-after-body: _goatcounter.html
     theme:
-      light: flatly
-      dark: darkly
+      light: [flatly, theme-light.scss]
+      dark: [darkly, theme-dark.scss]
     css: styles.css
     toc: true
     code-copy: true
