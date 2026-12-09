@@ -33,7 +33,7 @@
 #               large-scale assessment, assessment policy, diagnostic assessment,
 #               value-added modeling, teacher evaluation, test preparation,
 #               meta-analysis, validity, formative assessment, science education,
-#               fairness.
+#               fairness, artificial intelligence.
 #   featured    true/false — when true, the entry is surfaced in a "Selected
 #               Publications" section at the top of the Publications section,
 #               in addition to its normal placement in its category. Keep the
@@ -448,6 +448,18 @@ publications:
   # =========================================================
   # REFEREED BOOK CHAPTERS
   # =========================================================
+
+  - category: book-chapter
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Measuring the user, not the model: Critical AI literacy"
+    venue: "Proceedings of the Artificial Intelligence in Measurement and Education Conference (AIME-Con): Full Papers"
+    editors: "J. Wilson, C. Ormerod, & M. Beiting-Parrish (Eds.)"
+    pages: "407-412"
+    publisher: "National Council on Measurement in Education"
+    location: "Pittsburgh, PA"
+    url: "https://aclanthology.org/2026.aimecon-main.45/"
+    tags: [artificial intelligence, educational measurement]
 
   - category: book-chapter
     year: 2026
@@ -985,6 +997,60 @@ publications:
   # =========================================================
 
   - category: blog
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Going from disclosing AI use to describing it"
+    venue: "AI & Education Blog"
+    url: "https://derekcbriggs.github.io/posts/2026-12-01-Descriptions%20of%20AI%20Use/"
+    note: "December 1, 2026"
+    tags: [artificial intelligence]
+
+  - category: blog
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "From chatting to collaborating with AI"
+    venue: "AI & Education Blog"
+    url: "https://derekcbriggs.github.io/posts/2026-08-19_Agentic%20AI/"
+    note: "August 19, 2026"
+    tags: [artificial intelligence]
+
+  - category: blog
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "AI literacy and informed skepticism part 4: How can we use AI ethically?"
+    venue: "AI & Education Blog"
+    url: "https://derekcbriggs.github.io/posts/2026-04-07-AI%20Literacy%20Pt%204/"
+    note: "April 7, 2026"
+    tags: [artificial intelligence]
+
+  - category: blog
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "AI literacy and informed skepticism part 3: How does AI work?"
+    venue: "AI & Education Blog"
+    url: "https://derekcbriggs.github.io/posts/2026-03-05_AI%20Literacy%20Pt%203/"
+    note: "March 6, 2026"
+    tags: [artificial intelligence]
+
+  - category: blog
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "AI literacy and informed skepticism part 2: What can AI do?"
+    venue: "AI & Education Blog"
+    url: "https://derekcbriggs.github.io/posts/2026-02-20-26_AI%20Literacy%20Pt%202/"
+    note: "February 20, 2026"
+    tags: [artificial intelligence]
+
+  - category: blog
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "AI literacy and informed skepticism part 1: What is AI?"
+    venue: "AI & Education Blog"
+    url: "https://derekcbriggs.github.io/posts/2026-02-05-AI%20Literacy%20Pt%201/"
+    note: "February 5, 2026"
+    tags: [artificial intelligence]
+
+  - category: blog
     year: 2025
     authors: "Briggs, D. C."
     title: "How do we know if our students are learning? And if not, what can we do about it?"
@@ -1041,8 +1107,25 @@ publications:
     tags: [assessment policy, large-scale assessment]
 
   - category: in-progress
-    year: "in preparation"
-    status: "in preparation"
+    year: "in press"
+    status: "accepted pending minor revisions"
     authors: "Briggs, D. C."
-    title: "On interval scales"
-    tags: [educational measurement, history of measurement]
+    title: "Scales with intervals"
+    venue: "Journal of Educational Measurement"
+    tags: [educational measurement, history of measurement, learning progressions]
+
+  - category: in-progress
+    year: "in press"
+    status: "accepted pending minor revisions"
+    authors: "Briggs, D. C., & Leiden, L."
+    title: "AI as a constructive scaffold in a graduate seminar: Instructor and student perspectives"
+    venue: "Teaching Educational Research Methods"
+    tags: [artificial intelligence, educational measurement]
+
+  - category: in-progress
+    year: "in press"
+    status: "accepted pending minor revisions"
+    authors: "Briggs, D. C., Shepard, L. A., & Buchbinder, N."
+    title: "Using NAEP mathematics subscale trends to evaluate Common Core effects"
+    venue: "AERA Open"
+    tags: [assessment policy, large-scale assessment, causal inference]

@@ -1,8 +1,8 @@
 # ----------------------------------------------------------------
 # presentations.yaml — invited talks and conference presentations.
 #
-# SCOPE: Full list of invited talks/keynotes (26), plus conference
-# presentations from 2015 onward (22). Earlier conference activity
+# SCOPE: Full list of invited talks/keynotes, plus conference
+# presentations from 2015 onward (counts are computed in cv.qmd). Earlier conference activity
 # (1999-2014) is aggregated; see the note below the conference list.
 #
 # FIELDS
@@ -20,6 +20,30 @@ presentations:
   # =========================================================
   # INVITED TALKS & KEYNOTE ADDRESSES
   # =========================================================
+
+  - category: invited
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "How should AI be used in state assessment peer review?"
+    details: "Invited presentation, Strengthening State Assessment Peer Review convening, U.S. Department of Education, December 2, 2026."
+
+  - category: invited
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Should AI be a foundational competency in educational measurement?"
+    details: "Invited panelist, National Council on Measurement in Education webinar, December 2, 2026."
+
+  - category: invited
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "A fable on problem solving in educational research"
+    details: "School of Education Research Talk, University of Colorado Boulder, October 2026."
+
+  - category: invited
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Every rose has its thorn"
+    details: "Invited speaker, 'Remembering Jim Popham,' invited session at the annual meeting of the National Council on Measurement in Education, Los Angeles, CA, April 9, 2026."
 
   - category: invited
     year: 2025
@@ -184,6 +208,60 @@ presentations:
   # Merged from the PDF's "Professional Conference Papers" and
   # "Conference Presentations" sections, deduplicated.
   # =========================================================
+
+  - category: conference
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Measuring the user, not the model: Critical AI literacy"
+    details: "Paper presented at the Artificial Intelligence in Measurement and Education Conference (AIME-Con), Pittsburgh, PA, October 7, 2026."
+
+  - category: conference
+    year: 2026
+    authors: "Betebenner, D., Rijmen, F., Briggs, D. C., & Abulela, M."
+    title: "Educational measurement as an AI-native profession"
+    details: "Panel session at the Artificial Intelligence in Measurement and Education Conference (AIME-Con), Pittsburgh, PA, October 7, 2026."
+
+  - category: conference
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Discussant: PAD to PAAAD: Principled AI-assisted assessment design"
+    details: "Coordinated paper session at the Artificial Intelligence in Measurement and Education Conference (AIME-Con), Pittsburgh, PA, October 7, 2026."
+
+  - category: conference
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Is measurement a necessity for the development of artificial general intelligence or are we just making a bad joke?"
+    details: "Paper presented at the 2nd Biennial Conference of the Society for the Study of Measurement, University of Edinburgh, UK, June 24, 2026."
+
+  - category: conference
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Making validity arguments practical"
+    details: "Paper presented in the coordinated session 'From Validity Arguments to Validity Synthesis and Judgment' (session chair), annual meeting of the National Council on Measurement in Education, Los Angeles, CA, April 11, 2026."
+
+  - category: conference
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Using artificial intelligence to support foundational competencies when teaching educational measurement"
+    details: "Paper presented in the symposium 'Assessing Foundational Competencies: Advancing Educational Measurement through Feedback, Alignment, and Certification,' annual meeting of the National Council on Measurement in Education, Los Angeles, CA, April 11, 2026."
+
+  - category: conference
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Meeting the moment: Seven recommendations for the next generation of state TACs"
+    details: "Paper presented in the symposium 'TACtics: The Future of Technical Advisory Committees for State Testing Programs,' annual meeting of the National Council on Measurement in Education, Los Angeles, CA, April 10, 2026."
+
+  - category: conference
+    year: 2026
+    authors: "Ho, A. D., Marion, S., Landl, E., & Briggs, D. C."
+    title: "The state of the state TAC: Recommendations from NCME's effort to honor TAC service"
+    details: "Paper presented in the symposium 'TACtics: The Future of Technical Advisory Committees for State Testing Programs,' annual meeting of the National Council on Measurement in Education, Los Angeles, CA, April 10, 2026."
+
+  - category: conference
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Discussant: Empirically evaluating claims of instructional usefulness"
+    details: "Coordinated paper session at the annual meeting of the National Council on Measurement in Education, Los Angeles, CA, April 10, 2026."
 
   - category: conference
     year: 2025
