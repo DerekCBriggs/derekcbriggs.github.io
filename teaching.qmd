@@ -54,8 +54,6 @@ I welcome inquiries from prospective graduate students interested in:
 - Quantitative methods in education
 - The intersection of AI and assessment
 
-If you are considering applying to the REM PhD program, please first read my [advice for prospective applicants](prospective-students.qmd).
-
 Please see the [CU Boulder School of Education](https://www.colorado.edu/education/academics/graduate-programs) for information about our graduate programs.
 
 ---
@@ -64,4 +62,4 @@ Please see the [CU Boulder School of Education](https://www.colorado.edu/educati
 
 **Current students:** Please schedule office hours through Canvas or email me directly at [derek.briggs@colorado.edu](mailto:derek.briggs@colorado.edu).
 
-**Prospective students:** Please read my [advice for prospective applicants](prospective-students.qmd) first. If you still have specific questions it does not answer, email me with those questions.
+**Prospective students:** Please read the advice for prospective PhD applicants at the top of this page first. If you still have specific questions it does not answer, email me with those questions.
