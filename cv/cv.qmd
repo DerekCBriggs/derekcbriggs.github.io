@@ -39,7 +39,7 @@ presentations_raw <- yaml::read_yaml("data/presentations.yaml")$presentations
 # -----------------------------------------------------------------
 h_index      <- 34L              # Google Scholar, verify at
                                  # https://scholar.google.com/citations?user=FsarJmwAAAAJ
-metrics_date <- "April 2026"
+metrics_date <- "December 2026"
 
 n_by_category <- function(cat) sum(vapply(pubs_raw,
   function(p) identical(p$category, cat), logical(1)))
@@ -701,13 +701,14 @@ render_presentations("conference", year_min = 2015)
 
 ### Leadership as Associate Dean of Faculty, School of Education (2026--)
 
-- Co-authored the Faculty Fellows report on models for faculty merit review (completed spring 2026)
+- Co-authored the Faculty Fellows report on models for faculty merit review (to be completed spring 2027)
 - Led the development and adoption of the School of Education's career merit framework
 - Developed a model for translating annual merit, career merit, equity review, and structural adjustments into faculty salary increases
 
 ### Institutional Service — University of Colorado Boulder
 
 - Associate Dean of Faculty, School of Education, 2026--
+- Fellow, [Institute of Behavioral Science](https://ibs.colorado.edu/people/derek-briggs/), University of Colorado Boulder
 - Faculty Salary Equity Fellow, Office of the Provost, 2025--2026
 - Vice-Chancellor's Advisory Committee (Promotion and Tenure Review), 2024
 - School of Education, Faculty Merit Review Committee, 2023--2025

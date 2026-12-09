@@ -55,6 +55,14 @@ publications:
   # =========================================================
 
   - category: book
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Measurement and psychometrics"
+    note: "Open online textbook"
+    url: "https://derekcbriggs.github.io/Measurement-and-Psychometrics/"
+    tags: [educational measurement, item response theory]
+
+  - category: book
     year: 2021
     authors: "Briggs, D. C."
     title: "Historical and conceptual foundations of measurement in the human sciences: Credos and controversies"
@@ -843,6 +851,15 @@ publications:
   # =========================================================
 
   - category: commentary
+    year: 2026
+    authors: "Briggs, D. C."
+    title: "Every rose has its thorn"
+    venue: "Educational Assessment"
+    note: "Tribute in the special section \"In Memoriam W. James Popham\" (J. F. Martinez & A. L. Bailey, Eds.)"
+    doi: "10.1080/10627197.2026.2752762"
+    tags: [educational measurement]
+
+  - category: commentary
     year: 2024
     authors: "Briggs, D. C."
     title: "Strive for measurement, set new standards, and try not to be evil. Commentary on Duolingo English Test responsible AI standards"
@@ -1129,3 +1146,11 @@ publications:
     title: "Using NAEP mathematics subscale trends to evaluate Common Core effects"
     venue: "AERA Open"
     tags: [assessment policy, large-scale assessment, causal inference]
+
+  - category: in-progress
+    year: "in preparation"
+    status: "under review"
+    authors: "Ho, A. D., Briggs, D. C., Marion, S. F., & Landl, E."
+    title: "TACtics: The present and future of technical advisory committees for state testing programs"
+    venue: "Educational Measurement: Issues and Practice"
+    tags: [assessment policy, large-scale assessment]
