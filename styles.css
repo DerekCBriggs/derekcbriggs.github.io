@@ -22,7 +22,7 @@
     url('images/South_Boulder.jpeg');
   background-size: cover;
   background-position: center 42%;
-  height: 300px;
+  height: 210px;
   margin-top: 0;
 }
 
@@ -38,23 +38,24 @@ main.content:has(.hero-strip) > .quarto-title-block {
 
 /* ===== Main Intro Section ===== */
 .main-intro {
+  grid-column: screen-start-inset / screen-end-inset;  /* center on the window, under the full-width hero */
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   padding: 0 2rem 1rem;
-  margin-top: -95px;
+  margin-top: -110px;
   position: relative;
   z-index: 1000;   /* above .column-screen (Quarto gives it z-index 998) */
 }
 
 .main-intro .profile-container {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .main-intro .profile-photo {
-  width: 180px;
-  height: 180px;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
@@ -63,14 +64,14 @@ main.content:has(.hero-strip) > .quarto-title-block {
 }
 
 .name-title {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .name-title h1 {
   font-size: 2.5rem;
   font-weight: 700;
   color: var(--text-dark);
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.25rem 0;
 }
 
 .name-title p,
@@ -123,6 +124,7 @@ main.content:has(.hero-strip) > .quarto-title-block {
 
 /* ===== About Section ===== */
 .about-section {
+  grid-column: screen-start-inset / screen-end-inset;
   max-width: 700px;
   margin: 0 auto;
   padding: 1.5rem 2rem 2.5rem;
@@ -380,16 +382,16 @@ main.content:has(.hero-strip) > .quarto-title-block {
 
 @media (max-width: 600px) {
   .hero-strip {
-    height: 180px;
+    height: 150px;
   }
 
   .main-intro {
-    margin-top: -70px;
+    margin-top: -80px;
   }
 
   .main-intro .profile-photo {
-    width: 140px;
-    height: 140px;
+    width: 160px;
+    height: 160px;
   }
 
   .name-title h1 {
