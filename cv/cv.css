@@ -392,7 +392,9 @@ table.students-table td:nth-child(2) {
 
 /* On wide screens, body becomes a CSS grid: main content column + TOC column.
    TOC uses position:sticky so it stays in view while the content scrolls.
-   Below 1100px we fall back to a single-column centered body and hide the TOC. */
+   Below 1100px we fall back to a single-column centered body and hide the TOC.
+   The hide rule uses "not (min-width: 1100px)" rather than max-width: 1099px so
+   fractional viewport widths (browser zoom) cannot fall between the two rules. */
 
 @media (min-width: 1100px) {
   body {
@@ -458,7 +460,7 @@ table.students-table td:nth-child(2) {
   }
 }
 
-@media (max-width: 1099px) {
+@media not all and (min-width: 1100px) {
   nav#TOC {
     display: none;
   }
