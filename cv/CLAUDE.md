@@ -2,7 +2,7 @@
 
 ## Project owner
 Derek C. Briggs, Professor of Research & Evaluation Methodology, School of Education,
-University of Colorado Boulder. Also: Associate Dean of Faculty; Director, CADRE.
+University of Colorado Boulder. Also: Associate Dean for Faculty; Director, CADRE.
 - `derek.briggs@colorado.edu` (professional) · `derekcbriggs@gmail.com` (personal)
 - GitHub: https://derekcbriggs.github.io/
 - Google Scholar: https://scholar.google.com/citations?user=FsarJmwAAAAJ&hl=en
