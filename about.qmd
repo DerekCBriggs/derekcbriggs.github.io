@@ -43,7 +43,7 @@ I am increasingly interested in how artificial intelligence can be leveraged for
 
 ## Curriculum Vitae
 
-A full CV is available for download: [Download CV (PDF)](files/briggs_cv.pdf)
+A full CV is available here: [Curriculum Vitae](/cv/cv.html)
 
 ---
 

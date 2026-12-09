@@ -479,6 +479,7 @@ publications:
     location: "Cham"
     doi: "10.1007/978-3-031-70581-6_115-1"
     tags: [educational measurement]
+    featured: true
 
   - category: book-chapter
     year: 2025
