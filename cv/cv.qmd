@@ -39,7 +39,7 @@ presentations_raw <- yaml::read_yaml("data/presentations.yaml")$presentations
 # -----------------------------------------------------------------
 h_index      <- 34L              # Google Scholar, verify at
                                  # https://scholar.google.com/citations?user=FsarJmwAAAAJ
-metrics_date <- "April 2026"
+metrics_date <- "December 2026"
 
 n_by_category <- function(cat) sum(vapply(pubs_raw,
   function(p) identical(p$category, cat), logical(1)))
@@ -405,7 +405,7 @@ base::cat(sprintf(
 - EDUC 8230: Quantitative Methods in Educational Research I
 - EDUC 8710: Measurement in Survey Research
 - EDUC 8720: [Psychometric Modeling: Item Response Theory](https://DerekCBriggs.github.io/Measurement-and-Psychometrics/)
-- EDUC 8804: Using AI in Academic Research
+- EDUC 8804: [Using AI in Academic Research](https://derekcbriggs.github.io/courses/educ-8804-syllabus.html) (new course designed and first taught Fall 2026)
 - EDUC 7396: Latent Variable and Structural Equation Modeling
 
 ### PhD Students Graduated
@@ -468,6 +468,13 @@ render_category("commentary")
 ```{r}
 #| results: asis
 render_category("blog")
+```
+
+### Forthcoming & In Progress (`r n_in_progress`)
+
+```{r}
+#| results: asis
+render_category("in-progress")
 ```
 
 :::
@@ -536,8 +543,8 @@ render_presentations("conference", year_min = 2015)
 - NAEP Validity Studies Panel (since 2023)
 - Curriculum Associates, Technical Advisory Committee (since 2018)
 - Multistate Alternate Assessment Consortium, Chair of Technical Advisory Committee (since 2016)
+- State of Alaska Assessment Technical Advisory Committee (since 2025)
 - State of Kansas Assessment Technical Advisory Committee (since 2019)
-- State of Arizona Assessment Technical Advisory Committee (since 2016)
 - National Assessment of Educational Progress, ETS Design Advisory Committee (since 2013)
 - Partnership for the Assessment of College and Career Readiness Consortium (now New Meridian), Technical Advisory Panel (since 2011)
 - Smarter Balanced Assessment Consortium (SBAC), Technical Advisory Panel (since 2011)
@@ -547,6 +554,7 @@ render_presentations("conference", year_min = 2015)
 #### Past
 
 - Educational Testing Service Visiting Panel on Research (2019--2025)
+- State of Arizona Assessment Technical Advisory Committee (2016--2025)
 - NAEP Reading Framework Revision, Technical Advisory Panel (2019--2021)
 - NAEP Mathematics Framework Revision, Technical Advisory Panel (2018--2019)
 - Institute of Education Sciences Review Panel, Education Systems and Broad Reform (2016--2019)
@@ -564,9 +572,16 @@ render_presentations("conference", year_min = 2015)
 - Expert Panel, GSEG Consortia: Validity Evaluation, National Alternate Assessment Center (2008--2009)
 - Expert Panel, Growth Model Task Force, National Center for Learning Disabilities (2008)
 
+### Leadership as Associate Dean of Faculty, School of Education (2026--)
+
+- Co-authored, with J. Jacka and S. Vanderheiden, *A Report on Annual Faculty Merit Evaluations at CU Boulder* (Faculty Fellows for Equity and Excellence in Academic Practices, May 2026)
+- Led the development and adoption of the School of Education's career merit framework
+- Developed a model for translating annual merit, career merit, equity review, and structural adjustments into faculty salary increases
+
 ### Institutional Service — University of Colorado Boulder
 
 - Associate Dean of Faculty, School of Education, 2026--
+- Fellow, [Institute of Behavioral Science](https://ibs.colorado.edu/people/derek-briggs/), University of Colorado Boulder
 - Faculty Salary Equity Fellow, Office of the Provost, 2025--2026
 - Vice-Chancellor's Advisory Committee (Promotion and Tenure Review), 2024
 - School of Education, Faculty Merit Review Committee, 2023--2025
