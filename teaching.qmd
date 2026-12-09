@@ -8,17 +8,11 @@ I believe that deep understanding of quantitative methods requires both rigorous
 
 I am increasingly incorporating **AI tools** into my teaching---both as a subject of study and as a pedagogical aid. I view AI as an opportunity to help students engage more deeply with difficult concepts, not as a shortcut around the hard work of learning.
 
-### Advice for Prospective PhD Applicants
-
-If you are considering applying to the REM PhD program and want to know whether I am accepting new advisees, please read my [Advice to Prospective Applicants to the REM PhD Program](prospective-students.qmd). It explains how REM admissions and funding work, when I meet with applicants, and what I look for in a statement of purpose.
-
 ---
 
 ## Courses
 
-I teach graduate-level courses in the Research and Evaluation Methodology program at CU Boulder.
-
-### Current Courses
+I teach graduate-level courses in the Research and Evaluation Methodology (REM) program at CU Boulder. Course materials are available to enrolled students through Canvas.
 
 | Course | Title | Description |
 |--------|-------|-------------|
@@ -28,38 +22,28 @@ I teach graduate-level courses in the Research and Evaluation Methodology progra
 | EDUC 8740 | Latent Variable and Structural Equation Modeling | Advanced methods for modeling latent constructs |
 | EDUC 8804 | [Using Artificial Intelligence in Academic Research](courses/educ-8804-syllabus.qmd) | Critical exploration of generative AI as a collaborative partner across the research lifecycle, from idea generation to dissemination (new for Fall 2026) |
 
----
-
-## Teaching Resources
-
-I have developed several resources to support student learning:
-
-### Interactive Learning Modules
+### Teaching Resources
 
 - [Understanding Reliability](https://github.com/DerekCBriggs/Measurement-and-Psychometrics/tree/master/Reliability) - An R Markdown guide to reliability theory
 - [Specific Objectivity App](https://github.com/DerekCBriggs/Measurement-and-Psychometrics/tree/master/Specific%20Objectivity) - A Shiny app demonstrating Rasch measurement concepts
 
-### Course Materials
-
-Course materials are available to enrolled students through Canvas.
-
 ---
 
-## Student Mentoring
+## Working with Me
 
-I welcome inquiries from prospective graduate students interested in:
+### Current Students
+
+Please schedule office hours through Canvas or email me directly at [derek.briggs@colorado.edu](mailto:derek.briggs@colorado.edu).
+
+### Prospective PhD Applicants
+
+I welcome applicants interested in:
 
 - Educational measurement and psychometrics
 - Validity theory and argument
 - Quantitative methods in education
 - The intersection of AI and assessment
 
-Please see the [CU Boulder School of Education](https://www.colorado.edu/education/academics/graduate-programs) for information about our graduate programs.
+If you are considering applying to the REM PhD program and want to know whether I am accepting new advisees, please read my [Advice to Prospective Applicants to the REM PhD Program](prospective-students.qmd). It explains how REM admissions and funding work, when I meet with applicants, and what I look for in a statement of purpose. If you still have specific questions it does not answer, email me with those questions.
 
----
-
-## Office Hours
-
-**Current students:** Please schedule office hours through Canvas or email me directly at [derek.briggs@colorado.edu](mailto:derek.briggs@colorado.edu).
-
-**Prospective students:** Please read the advice for prospective PhD applicants at the top of this page first. If you still have specific questions it does not answer, email me with those questions.
+For official program information, see the [CU Boulder School of Education graduate programs](https://www.colorado.edu/education/academics/graduate-programs).
