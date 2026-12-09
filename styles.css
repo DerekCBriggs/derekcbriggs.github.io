@@ -21,8 +21,8 @@
     linear-gradient(110deg, rgba(14, 116, 144, 0.25), rgba(124, 58, 237, 0.2)),
     url('images/South_Boulder.jpeg');
   background-size: cover;
-  background-position: center 42%;
-  height: 210px;
+  background-position: center 22%;   /* keep the tops of the Flatirons in view */
+  height: 300px;
   margin-top: 0;
 }
 
@@ -44,13 +44,13 @@ main.content:has(.hero-strip) > .quarto-title-block {
   align-items: center;
   text-align: center;
   padding: 0 2rem 1rem;
-  margin-top: -110px;
+  margin-top: -150px;   /* headshot sits mostly on the banner so name and buttons stay above the fold */
   position: relative;
   z-index: 1000;   /* above .column-screen (Quarto gives it z-index 998) */
 }
 
 .main-intro .profile-container {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .main-intro .profile-photo {
@@ -68,7 +68,7 @@ main.content:has(.hero-strip) > .quarto-title-block {
 }
 
 .name-title h1 {
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 700;
   color: var(--text-dark);
   margin: 0 0 0.25rem 0;
