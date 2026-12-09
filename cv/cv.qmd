@@ -234,7 +234,7 @@ render_presentations <- function(category_name, year_min = NULL) {
 ::: {.titles}
 Professor · Research and Evaluation Methodology · University of Colorado Boulder
 
-Associate Dean of Faculty, School of Education
+Associate Dean for Faculty, School of Education
 
 Director, Center for Assessment, Design, Research and Evaluation (CADRE)
 :::
@@ -283,7 +283,7 @@ vertical scaling.
 ::: {.timeline}
 
 2026
-:   Associate Dean of Faculty, School of Education, University of Colorado Boulder
+:   Associate Dean for Faculty, School of Education, University of Colorado Boulder
 
 2025
 :   Visiting Scholar, Curriculum Associates
@@ -539,22 +539,22 @@ render_presentations("conference", year_min = 2015)
 
 #### Current
 
-- ETS-Carnegie Job for the Future Panel (since 2024)
 - NAEP Validity Studies Panel (since 2023)
 - Curriculum Associates, Technical Advisory Committee (since 2018)
 - Multistate Alternate Assessment Consortium, Chair of Technical Advisory Committee (since 2016)
 - State of Alaska Assessment Technical Advisory Committee (since 2025)
 - State of Kansas Assessment Technical Advisory Committee (since 2019)
 - National Assessment of Educational Progress, ETS Design Advisory Committee (since 2013)
-- Partnership for the Assessment of College and Career Readiness Consortium (now New Meridian), Technical Advisory Panel (since 2011)
 - Smarter Balanced Assessment Consortium (SBAC), Technical Advisory Panel (since 2011)
 - State of New York Assessment Technical Advisory Committee (since 2012)
 - State of Utah Assessment Technical Advisory Committee (since 2007)
 
 #### Past
 
+- ETS-Carnegie Job for the Future Panel (2024--2026)
 - Educational Testing Service Visiting Panel on Research (2019--2025)
 - State of Arizona Assessment Technical Advisory Committee (2016--2025)
+- Partnership for the Assessment of College and Career Readiness Consortium (now New Meridian), Technical Advisory Panel (2011--2024)
 - NAEP Reading Framework Revision, Technical Advisory Panel (2019--2021)
 - NAEP Mathematics Framework Revision, Technical Advisory Panel (2018--2019)
 - Institute of Education Sciences Review Panel, Education Systems and Broad Reform (2016--2019)
@@ -572,7 +572,7 @@ render_presentations("conference", year_min = 2015)
 - Expert Panel, GSEG Consortia: Validity Evaluation, National Alternate Assessment Center (2008--2009)
 - Expert Panel, Growth Model Task Force, National Center for Learning Disabilities (2008)
 
-### Leadership as Associate Dean of Faculty, School of Education (2026--)
+### Leadership as Associate Dean for Faculty, School of Education (2026--)
 
 - Co-authored, with J. Jacka and S. Vanderheiden, *A Report on Annual Faculty Merit Evaluations at CU Boulder* (Faculty Fellows for Equity and Excellence in Academic Practices, May 2026)
 - Led the development and adoption of the School of Education's career merit framework
@@ -580,7 +580,7 @@ render_presentations("conference", year_min = 2015)
 
 ### Institutional Service — University of Colorado Boulder
 
-- Associate Dean of Faculty, School of Education, 2026--
+- Associate Dean for Faculty, School of Education, 2026--
 - Fellow, [Institute of Behavioral Science](https://ibs.colorado.edu/people/derek-briggs/), University of Colorado Boulder
 - Faculty Salary Equity Fellow, Office of the Provost, 2025--2026
 - Vice-Chancellor's Advisory Committee (Promotion and Tenure Review), 2024
@@ -625,7 +625,7 @@ render_presentations("conference", year_min = 2015)
 
 ### Professional Affiliations
 
-National Academy of Education; American Educational Research Association; National Council on Measurement in Education; The Psychometric Society; Society for the Study of Measurement; National Education Policy Center.
+National Academy of Education; American Educational Research Association; National Council on Measurement in Education; The Psychometric Society; Society for the Study of Measurement.
 
 <script>
 // Publication view toggle: swap between "By Type" and "By Topic" groupings.
