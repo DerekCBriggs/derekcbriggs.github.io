@@ -1,0 +1,24 @@
+/*-- scss:defaults --*/
+$ink:      #0b1f2e;
+$teal:     #22d3ee;
+$violet:   #a78bfa;
+$gold:     #fbbf24;
+
+$primary:   #0e7490;
+$link-color: $teal;
+$link-hover-color: $violet;
+
+$navbar-bg: $ink;
+$navbar-fg: rgba(255, 255, 255, 0.85);
+$navbar-hl: #ffffff;
+$footer-bg: $ink;
+
+/*-- scss:rules --*/
+.quarto-title-banner {
+  background: linear-gradient(110deg, $ink 0%, $ink 55%, rgba(#0e7490, 0.95) 85%, rgba(#7c3aed, 0.9) 100%);
+  color: #fff;
+}
+.quarto-title-banner .title { color: #fff; }
+.navbar .nav-link.active { box-shadow: inset 0 -3px 0 $gold; }
+#TOC .nav-link.active,
+#quarto-margin-sidebar .nav-link.active { color: $teal; border-left-color: $teal; }

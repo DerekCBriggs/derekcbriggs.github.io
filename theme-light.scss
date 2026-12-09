@@ -1,0 +1,46 @@
+/*-- scss:defaults --*/
+// One palette for the whole site (layered on top of Flatly).
+$ink:      #0f2a3d;  // navbar, footer, banners
+$teal:     #0e7490;  // links, buttons
+$violet:   #7c3aed;  // hover / one highlight per page
+$gold:     #f59e0b;  // small warm touches
+
+$primary:   $teal;
+$secondary: $violet;
+$info:      $teal;
+$dark:      $ink;
+$link-color: $teal;
+$link-hover-color: $violet;
+
+$navbar-bg: $ink;
+$navbar-fg: rgba(255, 255, 255, 0.85);
+$navbar-hl: #ffffff;
+$footer-bg: $ink;
+$footer-fg: rgba(255, 255, 255, 0.75);
+
+/*-- scss:rules --*/
+// Title banners (blog and any page with title-block-banner) use the ink color
+// with a teal-to-violet glow at the right edge.
+.quarto-title-banner {
+  background: linear-gradient(110deg, $ink 0%, $ink 55%, rgba($teal, 0.95) 85%, rgba($violet, 0.9) 100%);
+  color: #fff;
+}
+.quarto-title-banner .title { color: #fff; }
+
+// Active navbar item gets a gold underline.
+.navbar .nav-link.active {
+  box-shadow: inset 0 -3px 0 $gold;
+}
+
+// "On this page" sidebar: active item uses the palette, not Flatly green.
+#TOC .nav-link.active,
+#quarto-margin-sidebar .nav-link.active {
+  color: $teal;
+  border-left-color: $teal;
+}
+
+// Category pills on the blog.
+.quarto-category {
+  border-color: rgba($teal, 0.35);
+  color: $teal;
+}
