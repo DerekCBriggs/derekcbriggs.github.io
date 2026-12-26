@@ -20,3 +20,11 @@ _site/
 *.tmp
 
 **/*.quarto_ipynb
+
+# CADRE site lives in its own repository (github.com/CADRE-CU)
+cadre/
+
+# Claude working files (keep on this Mac only)
+CLAUDE.md
+brief.md
+decisions.md
